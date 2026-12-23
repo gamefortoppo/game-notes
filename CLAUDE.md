@@ -22,11 +22,11 @@ Bản 7.3: Epochal Advent, Jade Vista, Torrents of Spring, Blazing Lionfang chư
 Trang riêng tại `…/game-notes/wuwa/`, dùng chung `site/app.js` + `site/style.css`, đè màu bằng `wuwa.css` (nền tối, vàng đồng).
 - Nội dung sửa ở `site/wuwa/data.js`. Đội 3 người. Game không có tiếng Việt nên tên kỹ năng, vũ khí, Echo giữ tiếng Anh.
 - Thao tác gọi bằng chữ (Dung chơi PlayStation, không dùng ký hiệu phím): Đánh, Giữ đánh, Kỹ năng, Nộ, Echo, Vào sân, Rời sân, Nhảy, Né.
-- Mục "Của mình" (`my.js`): so chỉ số đang có với mốc đề nghị; chỉ lưu localStorage, KHÔNG ghi chỉ số cá nhân của ai vào repo.
+- Mục "Của mình" (`my.js`): so chỉ số đang có với mốc đề nghị; số người xem tự nhập chỉ lưu localStorage. Riêng `mun.json` là chỉ số của Dung, Dung đồng ý để công khai (nút "Nạp chỉ số của Mun"); không ghi chỉ số của người khác vào repo.
 - Ảnh: `site/wuwa/assets.js`, tạo bằng `python tools/wuwa-assets.py` (thêm nhân vật vào `GUIDES`; `--dump` để đọc tóm tắt).
 - Nguồn chính: wuwaguide.kurogames.com (API cần header `x-language: en`, không cần đăng nhập). Đối chiếu thêm: prydwen.gg.
 - Đã có: viết tay Hsin, Suoming, Lily + 2 đội của Hsin; 20 nhân vật khác tự tạo vào `guides.js` (chữ tiếng Việt ở `SUMMARY`, `SET_VI` trong `data.js`; rotation là combo cá nhân theo Kuro).
-- `private/` (git bỏ qua): chỉ số cá nhân của Dung và mã nạp cho mục "Của mình".
+- `private/` (git bỏ qua): bản ghi chỉ số gốc; cập nhật xong thì chép mã nạp sang `site/wuwa/mun.json`.
 - Kiểm tra: `tools/check.html?game=wuwa`.
 
 ## Cấu trúc

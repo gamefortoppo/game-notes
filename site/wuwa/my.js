@@ -1,5 +1,6 @@
 // Mục "Của mình": nhập chỉ số đang có, so với mốc đề nghị trong data.js.
-// Số liệu chỉ lưu trong trình duyệt của máy đang dùng (localStorage), không gửi đi đâu.
+// Số người xem tự nhập chỉ lưu trong trình duyệt (localStorage), không gửi đi đâu.
+// mun.json là chỉ số của Mun (Dung đồng ý để công khai), chỉ nạp khi bấm nút.
 (function () {
   const STORE = "memo-wuwa-my";
   const app = document.getElementById("app");
@@ -140,7 +141,9 @@
         <summary><span>Của mình</span><span class="my-badge"></span></summary>
         <div class="my-out"></div>
         ${form(c, mine)}
-        <p class="my-hint">Chỉ lưu trên máy này, người khác vào trang không thấy.</p>
+        <p class="my-hint">Số bạn nhập chỉ lưu trên máy này, người khác vào trang không thấy.</p>
+        <p class="my-mun"><button type="button" data-do="mun">Nạp chỉ số của Mun</button>
+          <span class="my-msg" role="status"></span></p>
         <details class="my-move"><summary>Chuyển sang máy khác</summary>
           <textarea rows="4" placeholder="Dán mã vào đây"></textarea>
           <button type="button" data-do="copy">Lấy mã của máy này</button>
@@ -168,10 +171,32 @@
     box.addEventListener("input", update);
     box.addEventListener("change", update);
 
+    const apply = incoming => {
+      save({ ...load(), ...incoming });
+      box.remove();
+      mount();
+      app.querySelector("#mine .my").open = true;
+    };
+
+    // Hỏi lại trước khi đè lên số người xem đã tự nhập
+    async function loadMun(msg) {
+      try {
+        const res = await fetch("mun.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error();
+        const incoming = await res.json(), now = load();
+        const clash = Object.keys(incoming).some(k => now[k] && JSON.stringify(now[k]) !== JSON.stringify(incoming[k]));
+        if (clash && !confirm("Số đang lưu trên máy này sẽ bị thay bằng chỉ số của Mun. Nạp chứ?")) return;
+        apply(incoming);
+      } catch {
+        msg.textContent = "Chưa tải được, thử lại sau.";
+      }
+    }
+
     box.addEventListener("click", e => {
       const action = e.target.dataset.do;
       if (!action) return;
-      const area = box.querySelector("textarea"), msg = box.querySelector(".my-msg");
+      if (action === "mun") return loadMun(box.querySelector(".my-mun .my-msg"));
+      const area = box.querySelector("textarea"), msg = box.querySelector(".my-move .my-msg");
       if (action === "copy") {
         area.value = JSON.stringify(load());
         area.select();
@@ -181,10 +206,7 @@
       try {
         const incoming = JSON.parse(area.value);
         if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) throw new Error();
-        save({ ...load(), ...incoming });
-        box.remove();
-        mount();
-        app.querySelector("#mine .my").open = true;
+        apply(incoming);
       } catch {
         msg.textContent = "Mã không đúng, thử chép lại cho đủ.";
       }
