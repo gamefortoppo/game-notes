@@ -9,7 +9,7 @@
   // Đội hình nằm chung trong TEAMS. Trang của ai thì lấy mọi đội có người đó,
   // đội mà người đó là chủ lực (members[0]) lên trước.
   const ALL_TEAMS = typeof TEAMS !== "undefined" && Array.isArray(TEAMS) ? TEAMS : [];
-  const teamsOf = c => ALL_TEAMS.filter(t => t.members?.includes(c.id) && (!t.own || t.members[0] === c.id))
+  const teamsOf = c => ALL_TEAMS.filter(t => t.members?.includes(c.id))
     .sort((a, b) => (b.members[0] === c.id) - (a.members[0] === c.id));
   const hasGuide = c => !!(c.skills?.length || c.build);
   // Trang game khác (wuwa/) đổi tên mục qua biến UI trong data.js

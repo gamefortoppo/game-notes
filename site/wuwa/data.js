@@ -15,6 +15,9 @@ const ACTIONS = {
   "Đánh":     { label: "Đánh thường",                    type: "basic" },
   "Giữ đánh": { label: "Giữ nút đánh (trọng kích)",      type: "charged" },
   "Kỹ năng":  { label: "Resonance Skill",                type: "skill" },
+  "Đánh trên không": { label: "Nhảy lên rồi đánh",   type: "basic" },
+  "Giữ kỹ năng":     { label: "Giữ nút Resonance Skill", type: "skill" },
+  "Giữ nộ":          { label: "Giữ nút Resonance Liberation", type: "burst" },
   "Forte":    { label: "Forte Circuit (thanh riêng)",    type: "charged" },
   "Nộ":       { label: "Resonance Liberation",           type: "burst" },
   "Echo":     { label: "Kỹ năng Echo",                   type: "skill" },
@@ -250,24 +253,36 @@ const CHARACTERS = [
 ];
 
 // Đội Wuthering có 3 người. members[0] là chủ lực.
+// Rotation theo hướng dẫn người chơi (Prydwen), ghép lại theo thứ tự đứng sân: hỗ trợ → buff phụ → chủ lực.
+const s = (char, actions, why, warn) => ({ char, actions: actions.split(", "), why, ...(warn && { warn }) });
+
+// Các lượt dùng lại ở nhiều đội
+const MORNYE = s("mornye", "Vào sân, Đánh x3, Kỹ năng, Giữ đánh, Nộ, Echo, Rời sân",
+  "Mornye buff trước: ba đòn đánh ở Wide Field, kỹ năng, trọng kích Inversion rồi bấm nộ. Echo bấm sau nộ và đổi người ngay.",
+  "Lượt đầu trận chưa có Intro thì đánh ba đòn rồi giữ đánh một lần để vào Wide Field trước.");
+const LYNAE = s("lynae", "Vào sân, Kỹ năng, Nộ, Giữ đánh, Nhảy x3, Đánh trên không, Rời sân",
+  "Lynae bấm kỹ năng và nộ, giữ đánh cho Spark Collision tụ đầy, nhảy ba lần rồi đánh từ trên xuống để ra Visual Impact. Echo bấm lúc nào sau nộ cũng được.");
+const VERINA = s("verina", "Vào sân, Kỹ năng, Nộ, Nhảy, Đánh trên không x2, Rời sân",
+  "Verina hồi máu và buff rất nhanh: bấm kỹ năng, cắt ngay bằng nộ, nhảy đánh hai đòn trên không là đầy Concerto Energy.");
+
 const TEAMS = [
   {
     name: "Unison · Hsin",
     members: ["hsin", "suoming", "lily"],
-    note: "Đội mạnh nhất của Hsin. Chọn chế độ Unison cho Hsin trước khi vào trận. Thiếu Lily thì dùng Shorekeeper. Jinhsi thay được Suoming nhưng yếu hơn hẳn.",
+    note: "Đội mạnh nhất của Hsin. Chọn chế độ Unison cho Hsin trước khi vào trận. Thiếu Lily thì dùng Shorekeeper hoặc Verina. Jinhsi thay được Suoming nhưng yếu hơn hẳn.",
     rotation: [
-      { char: "lily", actions: ["Vào sân", "Đánh x2", "Giữ đánh", "Nộ", "Rời sân"],
-        why: "Lily mở màn: trọng kích để hồi máu và gom quái, bấm nộ rồi mới rời sân cho Suoming.",
-        warn: "Phải bấm nộ trước khi rời sân, không thì mất phần buff chính của Lily." },
-      { char: "suoming", actions: ["Vào sân", "Nộ"],
-        why: "Vào sân là Suoming sang ngay Deep Mind, bấm nộ để nhận Unison rồi chuyển sang Hsin." },
-      { char: "hsin", actions: ["Vào sân", "Đánh", "Giữ đánh", "Nộ", "Kỹ năng", "Rời sân"],
-        why: "Đánh đầy Forte, dùng trọng kích cường hóa rồi bấm nộ đổi dạng. Lúc này Hsin có Unison, bấm kỹ năng và chuyển lại cho Suoming ngay." },
-      { char: "suoming", actions: ["Đánh x3", "Kỹ năng", "Giữ đánh", "Rời sân"],
-        why: "Đánh đến đầy Concerto Energy, ra đòn kết rồi đổi sang Hsin để Hsin nhận buff ST Lôi lớn nhất.",
-        warn: "Buff rời sân của Suoming chỉ kéo dài ít giây, Hsin vào là đánh ngay." },
-      { char: "hsin", actions: ["Vào sân", "Đánh", "Giữ đánh", "Nộ", "Rời sân"],
-        why: "Lần vào này Hsin vào thẳng Mechanism Dominion: đánh thường xả hết Forte, trọng kích kết, nộ Pillars Across Heaven rồi trả sân cho Lily." },
+      s("lily", "Vào sân, Đánh, Kỹ năng, Giữ đánh x2, Nộ, Rời sân",
+        "Lily mở màn: đánh một đòn, kỹ năng, hai trọng kích Forte rồi bấm nộ để buff đủ và đầy Concerto Energy.",
+        "Lượt đầu trận chưa có Intro thì đánh ba đòn trước khi bấm kỹ năng."),
+      s("suoming", "Vào sân, Đánh x2, Kỹ năng, Nộ, Đánh, Rời sân",
+        "Đánh hai đòn, bấm kỹ năng rồi cắt ngay bằng nộ, đánh thêm một đòn cho sinh Forte và đổi sang Hsin.",
+        "Bấm nộ quá sớm thì hai đòn đầu chưa kịp cho đủ Forte, nên cắt bằng kỹ năng trước."),
+      s("hsin", "Vào sân, Đánh x2, Giữ đánh, Nộ, Kỹ năng, Rời sân",
+        "Đánh đầy Forte, trọng kích Realm Protector rồi bấm nộ đổi dạng. Bấm kỹ năng và đổi người luôn."),
+      s("suoming", "Vào sân, Kỹ năng, Giữ kỹ năng, Rời sân",
+        "Lượt thứ hai của Suoming rất ngắn: kỹ năng, giữ kỹ năng cho ra đòn Engraved Heart rồi trả sân."),
+      s("hsin", "Vào sân, Đánh x5, Giữ đánh, Nộ, Kỹ năng, Rời sân",
+        "Hsin vào thẳng Mechanism Dominion: đánh thường cho tới khi xả hết Forte, trọng kích Stilling All Horizons rồi bấm nộ. Bấm kỹ năng lúc đổi người."),
     ],
   },
   {
@@ -275,17 +290,139 @@ const TEAMS = [
     members: ["hsin", "rover-electro", "suisui"],
     note: "Đội dễ chơi và đỡ tốn hơn, xoay vòng 1-2-3. Chọn chế độ Electro Flare cho Hsin. Thiếu Suisui thì dùng Chisa hoặc Buling.",
     rotation: [
-      { char: "suisui", actions: ["Vào sân", "Echo", "Nhảy", "Đánh", "Đánh x4", "Nộ", "Rời sân"],
-        why: "Suisui buff trước: nhảy đánh xuống rồi ra chuỗi đòn cường hóa, bấm nộ và chuyển sang Rover." },
-      { char: "rover-electro", actions: ["Vào sân", "Kỹ năng", "Đánh x5", "Kỹ năng", "Nộ", "Rời sân"],
-        why: "Rover gắn Electro Flare cho Hsin ăn theo, xong nộ thì chuyển sang Hsin." },
-      { char: "hsin", actions: ["Vào sân", "Đánh", "Giữ đánh", "Nộ"],
-        why: "Đánh đầy Forte, trọng kích cường hóa rồi bấm nộ để đổi dạng." },
-      { char: "hsin", actions: ["Đánh", "Kỹ năng x2"],
-        why: "Một đòn thường gọi ra Heartlock, kỹ năng phá nó để tính sát thương Heart of Thunder và đầy Forte, bấm kỹ năng lần nữa để vào Mechanism Dominion.",
-        warn: "Hsin phải còn đứng sân lúc sát thương Heart of Thunder nổ, đổi người sớm là mất." },
-      { char: "hsin", actions: ["Đánh", "Giữ đánh", "Nộ", "Rời sân"],
-        why: "Đánh thường xả hết Forte, trọng kích kết, nộ Pillars Across Heaven rồi đổi về Suisui." },
+      s("suisui", "Vào sân, Kỹ năng, Đánh x4, Nộ, Rời sân",
+        "Suisui buff trước: kỹ năng vào dạng Drizzle, đánh bốn đòn rồi bấm nộ. Echo bấm lúc nào trong lượt cũng được.",
+        "Lượt đầu trận chưa có Intro thì đánh ba đòn, kỹ năng, một đòn nữa rồi mới tới bốn đòn Drizzle."),
+      s("rover-electro", "Vào sân, Đánh x4, Kỹ năng, Đánh, Nộ, Kỹ năng, Rời sân",
+        "Đánh cho đầy Electric Surge, bấm nộ rồi bấm kỹ năng Overshock để gắn Electro Flare và buff cho Hsin."),
+      s("hsin", "Vào sân, Đánh x4, Giữ đánh, Nộ, Đánh, Kỹ năng x2",
+        "Đánh đầy Forte, trọng kích Realm Protector, bấm nộ đổi dạng, đánh một đòn rồi kỹ năng hai lần để vào Mechanism Dominion."),
+      s("hsin", "Đánh x5, Giữ đánh, Nộ, Rời sân",
+        "Đánh thường xả hết Forte, trọng kích Stilling All Horizons, bấm nộ Pillars Across Heaven rồi đổi về Suisui."),
+    ],
+  },
+  {
+    name: "Đội · Augusta",
+    members: ["augusta", "iuno", "verina"],
+    note: "Thiếu Iuno thì dùng Mortefi hoặc Rebecca, thiếu Verina thì dùng Shorekeeper.",
+    rotation: [
+      VERINA,
+      s("iuno", "Vào sân, Kỹ năng, Nộ, Nhảy, Né, Đánh, Kỹ năng, Đánh x3, Kỹ năng, Giữ đánh, Rời sân",
+        "Sau nộ thì nhảy rồi né ngay để cắt hoạt ảnh, xen đánh thường với kỹ năng, kết bằng trọng kích Absolute Fullness và đổi sang Augusta."),
+      s("augusta", "Vào sân, Giữ đánh, Đánh, Kỹ năng, Giữ đánh, Đánh, Giữ đánh, Nộ, Giữ đánh",
+        "Lượt tích lực: trọng kích rồi bấm đánh để nối đòn chém xoáy, xen một kỹ năng, bấm nộ để cắt hoạt ảnh rồi giữ đánh thêm lần nữa."),
+      s("augusta", "Kỹ năng x3, Giữ nộ, Đánh x9, Nộ, Nhảy, Rời sân",
+        "Bấm kỹ năng ba lần, giữ nộ để gọi Sublime is the Sun, đánh đủ chín đòn rồi bấm nộ kết. Nhảy để ra đòn hất lên và đổi người ở nhát cuối.",
+        "Đổi người ngay ở nhát cuối của cú hất lên thì buff của đồng đội mới còn đủ."),
+    ],
+  },
+  {
+    name: "Đội · Lucy",
+    members: ["lucy", "rebecca", "mornye"],
+    note: "Thiếu Mornye thì dùng Shorekeeper hoặc Verina. Đầu trận cho Lucy bấm nộ trước (chọn 5 chương trình đầu) rồi đổi ra, sau đó mới chạy vòng dưới.",
+    rotation: [
+      MORNYE,
+      s("rebecca", "Vào sân, Nhảy, Đánh trên không, Kỹ năng, Né, Đánh, Giữ đánh x2, Nộ, Rời sân",
+        "Đánh từ trên xuống, bấm kỹ năng đổi dạng, né rồi đánh tiếp, hai trọng kích và bấm nộ. Đổi người khi đòn pháo hoa tự nổ.",
+        "Lượt đầu trận thì đánh một đòn, né, đánh hai đòn, ba trọng kích rồi mới bấm nộ."),
+      s("lucy", "Vào sân, Kỹ năng x2, Đánh x3, Kỹ năng, Đánh x4, Giữ đánh x2, Nộ, Rời sân",
+        "Hai kỹ năng, ba đòn đánh, kỹ năng Deadlock, bốn đòn Thread rồi hai trọng kích. Kết bằng nộ, chọn 5 chương trình từ trên xuống."),
+    ],
+  },
+  {
+    name: "Đội · Aemeath",
+    members: ["aemeath", "lynae", "mornye"],
+    note: "Đội Tune Rupture. Cho Lynae chạy chế độ Rupture.",
+    rotation: [
+      MORNYE, LYNAE,
+      s("aemeath", "Vào sân, Đánh x2, Nộ, Đánh x3, Kỹ năng, Đánh x3, Kỹ năng, Giữ đánh, Nộ, Rời sân",
+        "Đây là bản dễ chơi: đánh hai đòn, bấm nộ sang dạng Mech, đánh ba đòn rồi kỹ năng, thêm ba đòn và kỹ năng, giữ đánh rồi bấm nộ Finale.",
+        "Đừng bấm Finale khi buff của hai người kia đã hết, phần lớn sát thương nằm ở đó."),
+    ],
+  },
+  {
+    name: "Đội · Phrolova",
+    members: ["phrolova", "cantarella", "qiuyuan"],
+    note: "Thiếu Qiuyuan thì dùng Shorekeeper hoặc Roccia.",
+    rotation: [
+      s("qiuyuan", "Vào sân, Đánh x2, Nộ, Giữ đánh x3, Rời sân",
+        "Hai đòn Inkwash, bấm nộ rồi ba trọng kích liên tiếp để buff ST bạo kích."),
+      s("cantarella", "Vào sân, Kỹ năng, Nộ, Giữ đánh, Kỹ năng, Đánh x3, Kỹ năng, Echo, Rời sân",
+        "Kỹ năng cắt bằng nộ, giữ đánh để lặn xuống, kỹ năng, ba đòn Phantom Sting, kỹ năng lần nữa rồi bấm Echo và đổi."),
+      s("phrolova", "Vào sân, Đánh x3, Né, Đánh, Kỹ năng, Đánh, Echo",
+        "Đánh ba đòn, né ngay ở đòn thứ ba rồi bấm đánh để ra đòn Forte, xen kỹ năng và Echo để gom Volatile Note."),
+      s("phrolova", "Đánh x3, Né, Đánh, Giữ đánh, Nộ, Rời sân",
+        "Đủ 6 Note thì giữ đánh cho ra Scarlet Coda, bấm nộ rồi rời sân."),
+    ],
+  },
+  {
+    name: "Đội · Carlotta",
+    members: ["carlotta", "lynae", "mornye"],
+    note: "Vào trận thì cho Carlotta dùng kỹ năng hai lần để tích Substance rồi đổi ra, chỉ cần làm một lần. Thiếu Lynae thì dùng Zhezhi hoặc Cantarella.",
+    rotation: [
+      MORNYE, LYNAE,
+      s("carlotta", "Vào sân, Kỹ năng x2, Nhảy, Đánh trên không, Giữ đánh, Nộ x6, Kỹ năng x2, Rời sân",
+        "Hai kỹ năng, nhảy đánh xuống, trọng kích Imminent Oblivion, rồi bấm nộ: một lần để đổi dạng, bốn phát bắn và một phát kết. Bấm lại hai kỹ năng trước khi rời sân."),
+    ],
+  },
+  {
+    name: "Đội · Calcharo",
+    members: ["calcharo", "lynae", "mornye"],
+    note: "Thiếu Lynae thì dùng Yinlin, thiếu Mornye thì dùng Shorekeeper hoặc Verina.",
+    rotation: [
+      MORNYE, LYNAE,
+      s("calcharo", "Echo, Vào sân, Nộ, Giữ đánh, Đánh x5, Giữ đánh, Đánh x5, Giữ đánh, Rời sân",
+        "Bấm nộ rồi giữ đánh ra Death Messenger, đánh năm đòn để tích lại, lặp đủ ba lần Death Messenger.",
+        "Nếu quen tay thì né ngay sau đòn thứ hai rồi đánh lại từ đầu, tích sẽ nhanh hơn đánh đủ năm đòn."),
+    ],
+  },
+  {
+    name: "Đội · Lingyang",
+    members: ["lingyang", "lynae", "mornye"],
+    note: "Bản ít tốn hơn là Lingyang, Sanhua và Verina.",
+    rotation: [
+      MORNYE, LYNAE,
+      s("lingyang", "Vào sân, Nộ, Giữ đánh, Đánh, Kỹ năng, Đánh, Kỹ năng, Đánh, Rời sân",
+        "Bấm nộ, giữ đánh để bay lên, rồi cứ một đòn đánh một kỹ năng xen kẽ khoảng năm lần, kết bằng một đòn đánh và đổi người."),
+    ],
+  },
+  {
+    name: "Đội · Luuk Herssen",
+    members: ["luuk-herssen", "lynae", "mornye"],
+    note: "Cho Lynae chạy chế độ Tune Strain. Thiếu Lynae thì dùng Sanhua.",
+    rotation: [
+      MORNYE, LYNAE,
+      s("luuk-herssen", "Vào sân, Đánh trên không x2, Kỹ năng, Đánh, Né",
+        "Hai đòn trên không, kỹ năng, đánh ra Golden Impale rồi né ngay. Làm cụm này ba lần, từ lần hai thì đánh thêm một đòn trên không ở đầu."),
+      s("luuk-herssen", "Đánh, Nộ, Kỹ năng, Rời sân",
+        "Sau cụm thứ ba thì ra đòn Gavel of Earthshaker, bấm nộ rồi bấm kỹ năng lúc đổi người."),
+    ],
+  },
+  {
+    name: "Đội · Hiyuki",
+    members: ["hiyuki", "lynae", "suisui"],
+    note: "Thiếu Suisui thì dùng Chisa. Đứng ngoài giao chiến 4 giây trước khi vào để Hiyuki có thêm Snowforged Blade.",
+    rotation: [
+      s("suisui", "Vào sân, Kỹ năng, Đánh x4, Nộ, Rời sân", "Suisui vào dạng Drizzle, đánh bốn đòn rồi bấm nộ."),
+      LYNAE,
+      s("hiyuki", "Vào sân, Đánh, Giữ đánh, Nộ, Kỹ năng x2, Đánh x5",
+        "Một đòn đánh, trọng kích Frost Splinter, bấm nộ, hai kỹ năng rồi đánh năm đòn."),
+      s("hiyuki", "Né, Đánh x3, Giữ đánh, Giữ nộ, Rời sân",
+        "Né để vào thế Iai, chém ba đòn, trọng kích Bitterfrost và giữ nộ cho ra đòn kết."),
+    ],
+  },
+  {
+    name: "Đội · Cartethyia",
+    members: ["cartethyia", "rover-aero", "verina"],
+    note: "Rover chuyển sang hệ Aero. Đội mạnh hơn là Cartethyia, Ciaccona và Chisa.",
+    rotation: [
+      VERINA,
+      s("rover-aero", "Vào sân, Đánh x2, Nộ, Kỹ năng, Đánh x2, Đánh trên không, Kỹ năng, Rời sân",
+        "Hai đòn, bấm nộ, kỹ năng rồi đánh tiếp và nhảy đánh xuống. Bấm kỹ năng Unbound Flow rồi đổi ngay, đòn thứ hai tự ra khi đã rời sân."),
+      s("cartethyia", "Vào sân, Đánh x3, Kỹ năng, Đánh trên không, Nộ",
+        "Gom ba Sword Shadow rồi đánh từ trên xuống để thu lại, sau đó bấm nộ biến thành Fleurdelys."),
+      s("cartethyia", "Kỹ năng, Đánh trên không, Đánh x3, Kỹ năng, Đánh x3, Nộ, Rời sân",
+        "Dạng Fleurdelys: kỹ năng, đánh trên không, ba đòn, kỹ năng, ba đòn nữa rồi bấm nộ kết."),
     ],
   },
 ];
@@ -293,6 +430,8 @@ const TEAMS = [
 // =============================================================
 //  Trang tự tạo (guides.js) – phần chữ tiếng Việt viết ở đây
 // =============================================================
+CHARACTERS.push({ id: "rover-aero", name: "Rover: Aero", rarity: 5, element: "aero", weapon: "sword", role: "Hỗ trợ", icon: ASSETS.char["Rover: Aero"] });
+
 const SUMMARY = {
   "Mornye": ["Healer · Hỗ trợ", "Hỗ trợ hồi máu và buff, lắp được vào hầu hết các đội. Chỉ số ăn theo Phòng Thủ nên để ý khi chọn Echo; Energy Regen đủ 260% thì buff đạt tối đa."],
   "Aemeath": ["Main DPS", "Main DPS Fusion đánh vùng rất mạnh, đổi qua lại hai dạng khi đánh. Gom đủ buff rồi mới tung đòn kết Finale, vì phần lớn sát thương nằm ở đó."],
@@ -344,8 +483,6 @@ const SET_VI = {
   "Song of Feathered Trace": "2 món: +10% Energy Regen.\n5 món: gây Glacio Chafe → cả đội tăng Tấn Công theo Energy Regen, tối đa 25%; gây Havoc Bane → người mặc +20% tỷ lệ bạo kích, +35% ST trọng kích.",
 };
 
-const COMBO_VI = { "Support Combo": "Khi chơi hỗ trợ.", "DPS Combo": "Khi đánh chính." };
-
 // Ghép dữ liệu tự tạo vào sổ. Ai đã viết tay (có kỹ năng) thì giữ nguyên.
 function mergeGuides({ guides, mates, mainVi }) {
   const vi = s => mainVi[s] || (s.endsWith(" DMG Bonus") ? "Tăng ST " + s.replace(" DMG Bonus", "") : s);
@@ -378,22 +515,6 @@ function mergeGuides({ guides, mates, mainVi }) {
         }),
         weapons: g.weapons.map(w => ({ ...w, icon: ASSETS.weapon[w.name] })),
       },
-    });
-
-    if (!g.combos.length) return;
-    g.combos.forEach(c => c.actions.forEach(([, key, type]) => { ACTIONS[key] ||= { label: key, type }; }));
-    const ids = new Set(CHARACTERS.map(c => c.id));
-    const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const others = g.mates.filter(m => m.length > 1).map(m => `${m.slice(1).join(" hoặc ")} thay được ${m[0]}`);
-    TEAMS.push({
-      name: `Cách chơi · ${g.name}`,
-      own: true, // chỉ hiện ở trang của chính nhân vật này
-      members: [g.id, ...g.mates.map(m => slug(m[0])).filter(id => ids.has(id) && id !== g.id)],
-      note: others.length ? others.join(". ") + "." : "",
-      rotation: g.combos.map(c => ({
-        char: g.id, actions: c.actions.map(a => a[0]),
-        why: COMBO_VI[c.title] || "Chuỗi thao tác cơ bản theo hướng dẫn của Kuro.",
-      })),
     });
   });
 }

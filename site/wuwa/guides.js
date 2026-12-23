@@ -107,118 +107,6 @@ const GUIDES = {
     "S2",
     "S3",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "Unison Combo",
-     "actions": [
-      [
-       "Vào bằng Unison",
-       "Vào bằng Unison",
-       "move"
-      ],
-      [
-       "Đánh x2",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Giữ đánh cường hóa",
-       "Giữ đánh cường hóa",
-       "charged"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Vào bằng Unison",
-       "Vào bằng Unison",
-       "move"
-      ],
-      [
-       "Đánh x4",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Giữ đánh cường hóa",
-       "Giữ đánh cường hóa",
-       "charged"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    },
-    {
-     "title": "Electro Flare Combo",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Đánh",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Giữ đánh cường hóa",
-       "Giữ đánh cường hóa",
-       "charged"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Đánh",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Kỹ năng cường hóa",
-       "Kỹ năng cường hóa",
-       "skill"
-      ],
-      [
-       "Đánh x4",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Giữ đánh cường hóa",
-       "Giữ đánh cường hóa",
-       "charged"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -328,88 +216,6 @@ const GUIDES = {
     "S2",
     "S3",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "Unison Combo",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Vào bằng Unison",
-       "Vào bằng Unison",
-       "move"
-      ],
-      [
-       "Đánh x3",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng cường hóa",
-       "Kỹ năng cường hóa",
-       "skill"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "charged"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    },
-    {
-     "title": "DPS Combo",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh x5",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng cường hóa",
-       "Kỹ năng cường hóa",
-       "skill"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "charged"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -511,38 +317,6 @@ const GUIDES = {
     "S1",
     "S2",
     "S3"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Đánh x2",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Giữ đánh cường hóa",
-       "Giữ đánh cường hóa",
-       "charged"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -644,48 +418,6 @@ const GUIDES = {
     "S1",
     "S2",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh x3",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "charged"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -799,73 +531,6 @@ const GUIDES = {
     "S1",
     "S3",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Đánh x2",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Đánh x3",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh x3",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "charged"
-      ],
-      [
-       "Nộ hoặc Kỹ năng",
-       "Nộ hoặc Kỹ năng",
-       "burst"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -975,58 +640,6 @@ const GUIDES = {
     "S2",
     "S3",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Kỹ năng x2",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh x4",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng cường hóa",
-       "Kỹ năng cường hóa",
-       "skill"
-      ],
-      [
-       "Đánh cường hóa x4",
-       "Đánh cường hóa",
-       "basic"
-      ],
-      [
-       "Giữ đánh cường hóa x2",
-       "Giữ đánh cường hóa",
-       "charged"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -1140,58 +753,6 @@ const GUIDES = {
     "S2",
     "S3",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Đánh x5 hoặc Giữ đánh",
-       "Đánh x5 hoặc Giữ đánh",
-       "basic"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "charged"
-      ],
-      [
-       "Giữ đánh cường hóa",
-       "Giữ đánh cường hóa",
-       "charged"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Đánh x2",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Nộ cường hóa",
-       "Nộ cường hóa",
-       "burst"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -1302,58 +863,6 @@ const GUIDES = {
     "S2",
     "S3",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "charged"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Đánh x3",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -1463,68 +972,6 @@ const GUIDES = {
     "S1",
     "S3",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Kỹ năng x2",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Đánh x3",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "charged"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Đánh x4",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng x2",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Nộ x4",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -1596,48 +1043,6 @@ const GUIDES = {
    "stop": [
     "S2",
     "S4"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Đánh x5",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Nhảy",
-       "Nhảy",
-       "move"
-      ],
-      [
-       "Đánh x3",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -1728,68 +1133,6 @@ const GUIDES = {
     "S3",
     "S4",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "charged"
-      ],
-      [
-       "Đánh x4",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "charged"
-      ],
-      [
-       "Đánh x4",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Né",
-       "Né",
-       "move"
-      ],
-      [
-       "Đánh",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "charged"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -1872,48 +1215,6 @@ const GUIDES = {
     "S4",
     "S5",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Đánh",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh x5",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -2004,43 +1305,6 @@ const GUIDES = {
     "S2",
     "S5",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh x4",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "basic"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -2130,68 +1394,6 @@ const GUIDES = {
     "S2",
     "S3",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Đánh x4",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Đánh x5",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng x2",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh x3",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -2272,58 +1474,6 @@ const GUIDES = {
     "S2",
     "S3",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Kỹ năng x2",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh x3",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Đánh cường hóa",
-       "Đánh cường hóa",
-       "basic"
-      ],
-      [
-       "Đánh x3",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Đánh cường hóa",
-       "Đánh cường hóa",
-       "basic"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "charged"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -2428,63 +1578,6 @@ const GUIDES = {
     "S1",
     "S2",
     "S3"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "charged"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "charged"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Kỹ năng x3",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Giữ kỹ năng",
-       "Giữ kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh x7",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -2594,53 +1687,6 @@ const GUIDES = {
     "S2",
     "S3",
     "S4"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Nhảy",
-       "Nhảy",
-       "move"
-      ],
-      [
-       "Đánh x3",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng x2",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Giữ đánh cường hóa",
-       "Giữ đánh cường hóa",
-       "charged"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -2753,48 +1799,6 @@ const GUIDES = {
     "S2",
     "S3",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh x2",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "basic"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -2902,53 +1906,6 @@ const GUIDES = {
    "stop": [
     "S1",
     "S2"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "basic"
-      ],
-      [
-       "Nhảy x3",
-       "Nhảy",
-       "move"
-      ],
-      [
-       "Kỹ năng cường hóa hoặc Đánh",
-       "Kỹ năng cường hóa hoặc Đánh",
-       "skill"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -3058,68 +2015,6 @@ const GUIDES = {
     "S2",
     "S3",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Đánh x2",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh x4",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh x4",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -3229,68 +2124,6 @@ const GUIDES = {
     "S1",
     "S2",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Giữ đánh",
-       "Giữ đánh",
-       "charged"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Kỹ năng x2",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh x5",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Né",
-       "Né",
-       "move"
-      ],
-      [
-       "Đánh x3",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Giữ đánh cường hóa",
-       "Giữ đánh cường hóa",
-       "charged"
-      ],
-      [
-       "Giữ nộ",
-       "Giữ nộ",
-       "burst"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -3404,83 +2237,6 @@ const GUIDES = {
     "S2",
     "S5",
     "S6"
-   ],
-   "combos": [
-    {
-     "title": "Support Combo",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh x5",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Kỹ năng cường hóa",
-       "Kỹ năng cường hóa",
-       "skill"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    },
-    {
-     "title": "DPS Combo",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Kỹ năng",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Đánh x5",
-       "Đánh",
-       "basic"
-      ],
-      [
-       "Giữ kỹ năng cường hóa",
-       "Giữ kỹ năng cường hóa",
-       "skill"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Kỹ năng x7",
-       "Kỹ năng",
-       "skill"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   },
   {
@@ -3581,43 +2337,6 @@ const GUIDES = {
     "S1",
     "S2",
     "S3"
-   ],
-   "combos": [
-    {
-     "title": "",
-     "actions": [
-      [
-       "Vào sân",
-       "Vào sân",
-       "move"
-      ],
-      [
-       "Echo",
-       "Echo",
-       "skill"
-      ],
-      [
-       "Đánh trên không",
-       "Đánh trên không",
-       "basic"
-      ],
-      [
-       "Đánh cường hóa x4",
-       "Đánh cường hóa",
-       "basic"
-      ],
-      [
-       "Nộ",
-       "Nộ",
-       "burst"
-      ],
-      [
-       "Rời sân",
-       "Rời sân",
-       "move"
-      ]
-     ]
-    }
    ]
   }
  ],

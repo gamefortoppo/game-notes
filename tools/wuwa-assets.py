@@ -10,6 +10,7 @@ Chạy:  python tools/wuwa-assets.py            ghi lại 2 file
 
 Thêm nhân vật: bổ sung tên vào NAMES, chạy lại, rồi viết SUMMARY trong site/wuwa/data.js.
 Nhân vật đã viết tay trong data.js (có kỹ năng) được giữ nguyên.
+Rotation KHÔNG lấy từ Kuro: viết tay trong TEAMS (data.js) theo hướng dẫn người chơi.
 """
 import html
 import json
@@ -76,64 +77,6 @@ def walk(node):
             yield from walk(v)
 
 
-# ---------- Combo tiếng Anh → thao tác gọi bằng chữ ----------
-BASES = [
-    (r"^intro( skill)?$", "Vào sân", "move"),
-    (r"^outro( skill)?$", "Rời sân", "move"),
-    (r"^(resonance )?liberation$", "Nộ", "burst"),
-    (r"^(resonance )?skill$", "Kỹ năng", "skill"),
-    (r"^echo( skill)?$", "Echo", "skill"),
-    (r"^(basic|normal) attack$", "Đánh", "basic"),
-    (r"^heavy attack$", "Giữ đánh", "charged"),
-    (r"^(plunging|plunge|mid-?air)( attack)?$", "Đánh trên không", "basic"),
-    (r"^(union|unison) response$", "Vào bằng Unison", "move"),
-    (r"^jump$", "Nhảy", "move"),
-    (r"^dodge$", "Né", "move"),
-    (r"^dodge counter$", "Phản đòn né", "move"),
-    (r"^tune break$", "Tune Break", "burst"),
-]
-
-
-def action(token):
-    """'Hold - Enhanced Resonance Skill*2' → ('Giữ kỹ năng cường hóa x2', 'Giữ kỹ năng cường hóa', 'skill')."""
-    t = re.sub(r"\s*\([^)]*\)", "", token).strip().strip(".。")
-    if "/" in t:  # hai cách bấm thay nhau
-        parts = [action(x) for x in t.split("/")]
-        label = " hoặc ".join(p[0] for p in parts)
-        return label, label, parts[0][2]
-    count = ""
-    m = re.search(r"\s*[*×]\s*(\d+)$", t)
-    if m:
-        count, t = m.group(1), t[:m.start()]
-    hold = bool(re.match(r"(?i)^(hold|long press)\b", t))
-    t = re.sub(r"(?i)^(hold|long press)\s*[-:]?\s*", "", t)
-    enhanced = bool(re.match(r"(?i)^(enhanced|empowered)\b", t))
-    t = re.sub(r"(?i)^(enhanced|empowered)\s+", "", t).strip()
-    for pattern, label, kind in BASES:
-        if re.match(pattern, t, re.I):
-            break
-    else:
-        label, kind = t, "basic"  # đòn riêng của nhân vật, giữ tên trong game
-    if hold and label != "Giữ đánh":
-        label = "Giữ " + (label[0].lower() + label[1:])
-    if enhanced:
-        label += " cường hóa"
-    return (f"{label} x{count}" if count else label), label, kind
-
-
-def combos(display):
-    """Tách skillDisplay thành [(tên biến thể, [token])]."""
-    out, title = [], ""
-    for line in plain(display).split("\n"):
-        head = re.match(r"^\s*(.*?)\s*[:：]\s*(.*)$", line)
-        if head and "→" not in head.group(1):
-            title, line = head.group(1), head.group(2)
-        tokens = [x for x in line.split("→") if x.strip()]
-        if tokens:
-            out.append((re.sub(r"(?i)^basic combo$", "", title).strip(), tokens))
-    return out
-
-
 def echo_build(info):
     """Các bộ Echo đề nghị: [(bộ chính, số món, bộ phụ, echo ô chính, layout)]."""
     e = info.get("echo") or {}
@@ -195,7 +138,6 @@ def guide_for(role, names, dump):
         "weapon": {"broadblade": "broadblade", "sword": "sword", "pistols": "pistols", "pistol": "pistols",
                    "gauntlets": "gauntlets", "gauntlet": "gauntlets", "rectifier": "rectifier"}.get(wtype, ""),
         "stats": stats, "echo": builds, "weapons": weapons, "mates": mates[:2], "stop": stop,
-        "combos": [{"title": t, "actions": [action(x) for x in tokens]} for t, tokens in combos(text(role).get("skillDisplay"))],
     }
     if dump:
         base = text({"texts": info.get("baseTexts")})
@@ -203,7 +145,6 @@ def guide_for(role, names, dump):
         print(plain(base.get("roleDescription"))[:200])
         print(plain(base.get("introductionDescription") or base.get("introductionSynopsis") or base.get("introductionDetail"))[:500])
         print("ECHO", [(b["set"], b["pieces"], b["with"]) for b in builds])
-        print("COMBO", [(c["title"], [a[0] for a in c["actions"]]) for c in guide["combos"]])
     return guide, info
 
 

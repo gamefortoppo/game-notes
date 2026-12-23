@@ -25,7 +25,8 @@ Trang riêng tại `…/game-notes/wuwa/`, dùng chung `site/app.js` + `site/sty
 - Mục "Của mình" (`my.js`): so chỉ số đang có với mốc đề nghị; số người xem tự nhập chỉ lưu localStorage. Riêng `mun.json` là chỉ số của Dung, Dung đồng ý để công khai (nút "Nạp chỉ số của Mun"); không ghi chỉ số của người khác vào repo.
 - Ảnh: `site/wuwa/assets.js`, tạo bằng `python tools/wuwa-assets.py` (thêm nhân vật vào `GUIDES`; `--dump` để đọc tóm tắt).
 - Nguồn chính: wuwaguide.kurogames.com (API cần header `x-language: en`, không cần đăng nhập). Đối chiếu thêm: prydwen.gg.
-- Đã có: viết tay Hsin, Suoming, Lily + 2 đội của Hsin; 20 nhân vật khác tự tạo vào `guides.js` (chữ tiếng Việt ở `SUMMARY`, `SET_VI` trong `data.js`; rotation là combo cá nhân theo Kuro).
+- Đã có: viết tay Hsin, Suoming, Lily + 2 đội của Hsin; 20 nhân vật khác tự tạo vào `guides.js` (chữ tiếng Việt ở `SUMMARY`, `SET_VI` trong `data.js`; rotation đội viết tay trong `TEAMS`).
+- Rotation lấy từ hướng dẫn người chơi (prydwen.gg, game8), KHÔNG dùng combo của Kuro; Kuro chỉ tham khảo chỉ số, Echo, vũ khí.
 - `private/` (git bỏ qua): bản ghi chỉ số gốc; cập nhật xong thì chép mã nạp sang `site/wuwa/mun.json`.
 - Kiểm tra: `tools/check.html?game=wuwa`.
 
