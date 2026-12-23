@@ -1,0 +1,88 @@
+/* Tông Wuthering Waves: nền than, chữ ngà, điểm vàng đồng. Đè lên ../style.css */
+:root {
+  color-scheme: dark;
+  --bg: #101114;
+  --paper: #191b20;
+  --ink: #ece7da;
+  --muted: #9c968a;
+  --line: #2d2f36;
+  --soft: #212329;
+  --gold: #d9bb7a;
+  --sub-ink: #c2bdb1;
+  --warn-bg: #2b2317;
+  --warn: #f0b566;
+  --bad: #ef7a6d;
+
+  --glacio: #63c7ef; --fusion: #f07a55; --electro: #b08cf0;
+  --aero: #54d3aa;   --spectro: #e6cc62; --havoc: #dc6f9f;
+  --geo: #d9bb7a; --hydro: #7db4f0; --pyro: #d9bb7a;
+
+  --radius: 6px;
+}
+.topbar { background: rgba(16, 17, 20, .92); }
+.logo span { color: var(--gold); }
+#search:focus { border-color: var(--gold); }
+#search { border-radius: var(--radius); }
+
+.list-head h1, .hero h1, section > h2 { color: var(--gold); }
+section > h2 { display: flex; align-items: center; gap: 12px; }
+section > h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #5c5036, transparent); }
+
+.card:hover { border-color: #5c5036; }
+.card .pic, .ava { background: color-mix(in srgb, var(--el, #999) 20%, #15161a); }
+.card .info { border-top-width: 2px; }
+.hero-img { width: 96px; height: 96px; border-radius: var(--radius); overflow: hidden; border: 1px solid #5c5036; background: color-mix(in srgb, var(--el) 18%, #15161a); }
+.hero-img img { object-fit: cover; }
+.hero .stars { color: var(--gold); }
+.hero .tags span, .hero .tags .el { background: var(--paper); border-radius: 4px; }
+
+.skill p, .step .why { color: var(--sub-ink); }
+.stat .nt, .weapon .nt, .ms .nt, .team-note, .row .nt { color: var(--sub-ink); }
+.fold:not([open]) > summary .team-name { color: var(--sub-ink); }
+.strip .ln, .step::before { background: #3b3d45; }
+.video { color: var(--gold); }
+.weapon .w-ico { background: #26282f; }
+/* Icon kỹ năng của game là hình đen nên cần nền sáng */
+.skill .sk-ico img { background: #e4ded0; }
+.step .n { color: #14151a; }
+.stat .val { color: var(--gold); }
+.stat .val.bad { color: var(--bad); }
+
+.key { font-family: inherit; font-weight: 600; box-shadow: inset 0 -2px 0 rgba(0,0,0,.35); border-radius: 4px; }
+.key.skill   { --kbg: #1f3552; --kfg: #a9cdff; }
+.key.burst   { --kbg: #4a3a14; --kfg: #ffdc85; }
+.key.basic   { --kbg: #2f3138; --kfg: #dcd8ce; }
+.key.charged { --kbg: #362b52; --kfg: #d0bbff; }
+.key.move    { --kbg: #16392f; --kfg: #8fe0c2; }
+.then { color: #6b675e; }
+
+.tip { background: #ece7da; color: #1d1e22; }
+.tip b { color: #7a5b16; }
+.term:focus-visible { background: rgba(255,255,255,.1); }
+
+/* Mục "Của mình" */
+.my { background: var(--paper); border: 1px solid #5c5036; border-radius: var(--radius); padding: 0 16px; }
+.my > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; font-weight: 600; color: var(--gold); }
+.my > summary::-webkit-details-marker { display: none; }
+.my-badge { font-weight: 400; color: var(--sub-ink); font-size: 14px; }
+.my-badge::after { content: " ▾"; }
+.my[open] .my-badge::after { content: " ▴"; }
+.my-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.my-grid label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+.my-grid .wide { grid-column: 1 / -1; }
+.my input, .my select, .my textarea {
+  width: 100%; background: var(--soft); color: var(--ink); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 8px; font: inherit; font-size: 16px;
+}
+.my-result { list-style: none; margin: 0; padding: 0; }
+.my-result li { position: relative; padding: 6px 0 6px 18px; font-size: 14px; }
+.my-result li::before { content: ""; position: absolute; left: 0; top: 13px; width: 8px; height: 8px; border-radius: 50%; }
+.my-result .todo::before { background: var(--bad); }
+.my-result .soso::before { background: var(--warn); }
+.my-result .ok { color: var(--muted); }
+.my-result .ok::before { background: var(--aero); }
+.my-hint { font-size: 12px; color: var(--muted); margin: 12px 0; }
+.my-move { margin-bottom: 14px; font-size: 13px; color: var(--sub-ink); }
+.my-move summary { cursor: pointer; margin-bottom: 8px; }
+.my-move button { background: var(--soft); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 12px; font: inherit; margin: 6px 6px 0 0; cursor: pointer; }
+.my-msg { display: block; margin-top: 6px; }

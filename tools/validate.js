@@ -1,6 +1,7 @@
 // Kiểm tra site/data.js. Dùng chung cho tools/check.html (trình duyệt) và tools/validate.mjs (Node / GitHub Actions).
 (function (root) {
-  function validateData({ ACTIONS, ELEMENTS, WEAPONS, CHARACTERS, GLOSSARY, TEAMS }) {
+  function validateData({ ACTIONS, ELEMENTS, WEAPONS, CHARACTERS, GLOSSARY, TEAMS, UI }) {
+    const teamSize = (UI && UI.teamSize) || 4;
     const errors = [], warnings = [];
     const err = (where, msg) => errors.push(`${where}: ${msg}`);
     const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
@@ -77,7 +78,7 @@
         else if (names.has(t.name)) err(tat, "tên đội bị trùng");
         names.add(t.name);
         const members = t.members || [];
-        if (members.length !== 4) warn(tat, `đội có ${members.length} người (thường là 4)`);
+        if (members.length !== teamSize) warn(tat, `đội có ${members.length} người (thường là ${teamSize})`);
         members.forEach(m => { if (!ids.has(m)) err(tat, `thành viên "${m}" chưa có trong CHARACTERS`); });
         if (t.video && t.video.url && !isUrl(t.video.url)) err(tat, "video.url không phải URL https");
         if (!(t.rotation || []).length) err(tat, "thiếu rotation");

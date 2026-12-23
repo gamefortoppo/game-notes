@@ -9,9 +9,11 @@
   // Đội hình nằm chung trong TEAMS. Trang của ai thì lấy mọi đội có người đó,
   // đội mà người đó là chủ lực (members[0]) lên trước.
   const ALL_TEAMS = typeof TEAMS !== "undefined" && Array.isArray(TEAMS) ? TEAMS : [];
-  const teamsOf = c => ALL_TEAMS.filter(t => t.members?.includes(c.id))
+  const teamsOf = c => ALL_TEAMS.filter(t => t.members?.includes(c.id) && (!t.own || t.members[0] === c.id))
     .sort((a, b) => (b.members[0] === c.id) - (a.members[0] === c.id));
   const hasGuide = c => !!(c.skills?.length || c.build);
+  // Trang game khác (wuwa/) đổi tên mục qua biến UI trong data.js
+  const LABEL = typeof UI === "object" && UI ? UI : {};
 
   function pic(c) {
     const url = c.icon;
@@ -118,7 +120,7 @@
           <div class="val ${s.bad ? "bad" : ""}">${esc(s.target)}</div>
           ${s.note ? `<div class="nt">${txt(s.note)}</div>` : ""}</div>`).join("")}
       </div>` : "",
-      b.artifacts?.length ? `<div class="sub">Thánh di vật</div><div class="block">
+      b.artifacts?.length ? `<div class="sub">${esc(LABEL.artifacts || "Thánh di vật")}</div><div class="block">
         ${b.artifacts.map(a => `<div class="weapon">
           <div class="w-ico">${a.icon ? `<img src="${esc(a.icon)}" alt="" loading="lazy">` : ""}</div>
           <div>${a.pieces ? `<span class="tier">${a.pieces} món</span>` : ""}<div class="nm">${esc(a.set)}</div>
