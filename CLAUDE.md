@@ -8,11 +8,15 @@ Trang: https://gamefortoppo.github.io/game-notes/ · Tagline: "Mê nhân vật m
 quy trình đối chiếu wiki, mẫu dữ liệu, lệnh tra fandom, kiểm tra, push.
 
 ## Đã có
-Hướng dẫn đầy đủ: Mavuika, Sandrone, Alyosha, Diona, Sucrose, Mitya, Odette, Mizuki.
+Hướng dẫn đầy đủ: Mavuika, Sandrone, Alyosha, Diona, Sucrose, Mitya, Odette, Mizuki,
+Anastasya, Danica.
 Nhân vật phụ (mới có mốc chỉ số): Xilonen, Bennett, Citlali, Nhà Lữ Hành (Băng).
-Đội (TEAMS): Tan Chảy · Mavuika, Tinh-Siêu Dẫn · Sandrone / Mitya / Odette, Tinh-Khuếch Tán · Mizuki.
+Đội (TEAMS): Tan Chảy · Mavuika, Tinh-Siêu Dẫn · Sandrone / Mitya / Odette, Tinh-Khuếch Tán · Mizuki, Tinh-Siêu Dẫn · Anastasya (2 đội),
+và đội Sandrone / Mitya có Anastasya chơi hỗ trợ.
+Dung không có Yae Miko, đừng xếp vào đội.
 Mitya (ra 04/11/2026): wiki vi chưa có trang kỹ năng; vũ khí Starsealed Edict và các tên "Lõi Dò Tìm",
 "Tín Hiệu Biến Đổi"… là tạm dịch, cập nhật khi wiki vi có.
+Bản 7.3: Epochal Advent, Jade Vista, Torrents of Spring, Blazing Lionfang chưa có tên vi, cập nhật sau.
 
 ## Cấu trúc
 | Đường dẫn | Vai trò |

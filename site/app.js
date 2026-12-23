@@ -97,6 +97,7 @@
           ${t.members.map(id => { const m = byId[id] || { id, name: id };
             return `<a href="#/${esc(id)}" style="${el(m)}"><div class="ava">${pic(m)}</div>${esc(m.name)}</a>`; }).join("")}
         </div>
+        ${t.note ? `<p class="team-note">${txt(t.note)}</p>` : ""}
         ${t.video?.url ? `<a class="video" href="${esc(t.video.url)}" target="_blank" rel="noopener">▶ ${esc(t.video.title || "Xem video")}</a>` : ""}
         <ol class="timeline">
           ${t.rotation.map((r, i) => { const rc = byId[r.char] || { name: r.char };

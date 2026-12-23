@@ -76,6 +76,7 @@ Mỗi đội ghi **một lần**, trang tự hiện đội ở trang của **m�
 {
   name: "Tinh-Siêu Dẫn · Sandrone",            // "<phản ứng> · <chủ lực>", không trùng tên đội khác
   members: ["sandrone", "alyosha", "diona", "sucrose"],   // chủ lực đứng đầu
+  note: "...",                                // tuỳ chọn: ghi chú chung, vd nhân vật thay thế
   video: { title: "...", url: "" },          // tuỳ chọn, url trống thì không hiện
   rotation: [
     { char: "diona", actions: ["E giữ", "Q"], why: "...", warn: "(tuỳ chọn)" },

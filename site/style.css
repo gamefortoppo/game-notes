@@ -136,6 +136,7 @@ section > h2 { font-size: 20px; margin: 0 0 12px; letter-spacing: -.2px; }
 .fold[open] .strip { display: none; }
 .strip .ava { width: 30px; height: 30px; border: 2px solid var(--el); }
 .strip .ln { width: 14px; height: 2px; background: #d9d3c8; flex: none; }
+.team-note { margin: -4px 0 14px; font-size: 14px; color: #5a564e; }
 .video { display: inline-block; font-size: 14px; margin: -4px 0 14px; color: var(--hydro); }
 
 .ava { border-radius: 50%; overflow: hidden; background: color-mix(in srgb, var(--el, #999) 16%, #fff); flex: none; }

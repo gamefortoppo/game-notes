@@ -47,6 +47,7 @@ const GLOSSARY = {
   "Vùng Trục Sao": "Vùng tạo ra từ Tinh-Siêu Dẫn. Nhân vật đứng trong vùng được tăng ST Băng và ST Lôi, quái trong vùng bị giảm 40% Kháng Vật Lý. Đánh Băng/Lôi trúng quái trong vùng càng nhiều thì buff mỗi 4s càng mạnh.",
   "Tinh Tú Lấp Lánh": "Tên gọi chung cho nhóm phản ứng Băng đặc biệt chỉ xuất hiện khi trong đội có nhân vật như Sandrone, gồm Tinh-Siêu Dẫn (Băng + Lôi) và Tinh-Khuếch Tán (Băng + Phong). Món nào tăng ST Tinh Tú Lấp Lánh thì tăng luôn cả hai phản ứng này.",
   "Tinh-Khuếch Tán": "Phản ứng Phong khuếch tán Băng đặc biệt, thay cho Khuếch Tán Băng khi trong đội có nhân vật như Sandrone. Gây ST Phong rồi để lại một xoáy nổ ra ST Băng sau một lúc; kích hoạt liên tiếp gần xoáy thì xoáy mạnh và rộng hơn.",
+  "Phong Ấn": "Trạng thái do Q của Anastasya gây ra. Nhân vật bị Phong Ấn thì không đổi ra sân được cho tới khi hết thời gian, và hết Phong Ấn sẽ có một đòn đặc biệt.",
   "2U":"U (Unit) là độ dày của ấn nguyên tố gắn trên quái. 1U là ấn mỏng, 2U là ấn dày: trụ lâu hơn và chịu được nhiều lần phản ứng hơn. Nhờ vậy ấn 2U vừa đủ xóa ấn nguyên tố cũ, vừa còn dư để phủ ấn mới lên quái.",
 };
 
@@ -648,6 +649,168 @@ const CHARACTERS = [
     notes: [],
   },
 
+  {
+    id: "anastasya",
+    name: "Anastasya",
+    title: "Băng Thần",
+    rarity: 5,
+    element: "cryo",
+    weapon: "bow",
+    role: "Main DPS / Sub-DPS",
+    region: "Snezhnaya",
+    icon: IMG + "a/ac/Anastasya_Icon.png/revision/latest",
+
+    summary:
+      "Băng Thần, chơi quanh Tinh-Siêu Dẫn và Tinh-Khuếch Tán. Giữ E thì cầm thương đứng sân đánh chính, còn nhấn E thì gọi Vương Miện đánh từ ngoài sân và hỗ trợ cho đội. Q của Anastasya còn Phong Ấn nhân vật trong đội.",
+
+    // Tên kỹ năng: genshin-impact.fandom.com/vi/wiki/Anastasya
+    skills: [
+      {
+        key: "BA",
+        name: "Mùa Đông Dài Hửng Sáng",
+        icon: IMG + "a/a9/Bow_Cryo.png/revision/latest",
+        desc: "Tấn Công Thường tối đa 5 lần bắn tên. Trọng Kích là ngắm bắn, tụ đủ thì gây ST Băng.\nKhi đã giữ E, đòn đánh đổi thành Thương Thần Thánh: tối đa 5 đòn ST Băng, không dùng được Trọng Kích.",
+      },
+      {
+        key: "E",
+        name: "Ánh Sao Cực Phán Xét",
+        icon: IMG + "5/58/Talent_Polestar%27s_Divine_Judgment.png/revision/latest",
+        desc: "Gây ST Băng diện rộng. Cả hai cách bấm đều cho cả đội +12% ST Bạo Kích trong 20s (nội tại bậc 1).\nNhấn: nhận Chúc Phúc Yêu Thương, gọi Vương Miện Sao Nhạt đi theo, cứ 2s đánh Băng hai lần.\nNhấn giữ: nhận Chúc Phúc Vinh Quang, cầm Thương Thần Thánh đánh trên sân.",
+      },
+      {
+        key: "Q",
+        name: "Gửi Đến Thế Giới Mới",
+        icon: IMG + "0/0f/Talent_To_the_New_World.png/revision/latest",
+        desc: "Đang có Yêu Thương: gây ST Băng, tăng sát thương Tinh Tú Lấp Lánh cho cả đội. Anastasya tự Phong Ấn khi rời sân.\nĐang có Vinh Quang: chiêu đổi thành Đêm Vĩnh Hằng Sắp Sáng, Phong Ấn tối đa 3 đồng đội. Đánh thường giúp Phong Ấn hết nhanh hơn. Hết Phong Ấn, bấm vào đồng đội đó sẽ tung Sắc Lệnh Sao Nhạt - Hủy Diệt thay vì đổi người, tổng cộng 3 đòn.",
+      },
+    ],
+
+    build: {
+      stats: [
+        { label: "Tấn Công", target: "2.000+",
+          note: "Đạt 2.000 thì buff cho đội tối đa: sát thương gốc Tinh-Siêu Dẫn và Tinh-Khuếch Tán +14%." },
+        { label: "Hiệu quả nạp", target: "~120–130%",
+          note: "Mức khi đứng sân, đội có Odette. Đội dùng Diona thì cần thêm khoảng 10%. Chơi hỗ trợ thì nhắm khoảng 125–145%." },
+      ],
+      artifacts: [
+        { set: "Epochal Advent", pieces: 4,
+          icon: IMG + "0/06/Item_Blossom_of_Grace.png/revision/latest",
+          note: "Bộ mới, wiki chưa có tên tiếng Việt.\n2 món: +18% Tấn Công.\n4 món: dùng E, Q hoặc đánh thường thì Tỷ Lệ Bạo Kích của ST Băng +20%, đòn Tinh Tú Lấp Lánh được thêm 20% nữa. Vì cộng nhiều nên để ý đừng thừa Tỷ Lệ Bạo Kích." },
+        { set: "Ảo Tưởng Vụn Vỡ Trong Bóng Tối", pieces: 4,
+          icon: IMG + "5/5c/Item_Iridescence_That_Ceased_Amidst_Glory.png/revision/latest",
+          note: "Lựa chọn thay thế, yếu hơn một chút.\n4 món: ST Tinh-Siêu Dẫn +40%, và +16% Tỷ Lệ Bạo Kích khi đánh quái đang dính Siêu Dẫn hoặc Tinh-Siêu Dẫn." },
+        { set: "Trái Tim Lửa Nung", pieces: 4,
+          icon: IMG + "e/ef/Item_Foundryman%27s_Conjecture.png/revision/latest",
+          note: "Dùng khi chơi hỗ trợ và chưa ai trong đội mang bộ này.\n4 món: cả đội +50% ST Tinh Tú Lấp Lánh." },
+      ],
+      mainStats: [
+        { slot: "Đồng hồ", stat: "% Tấn Công" },
+        { slot: "Ly",      stat: "% Tấn Công" },
+        { slot: "Nón",     stat: "Tỷ Lệ / ST Bạo Kích", note: "Chọn theo vũ khí và bộ thánh di vật cho cân." },
+      ],
+      weapons: [
+        { tier: "Trấn", name: "Ngày Bạc",
+          icon: IMG + "9/9b/Weapon_Silverdawn.png/revision/latest",
+          note: "Dùng E hoặc Q thì tăng Tấn Công và ST Bạo Kích của Tinh Tú Lấp Lánh, còn hồi thêm năng lượng." },
+        { tier: "5★ thay thế", name: "Cánh Thiên Không",
+          icon: IMG + "1/19/Weapon_Skyward_Harp.png/revision/latest",
+          note: "Tăng ST Bạo Kích." },
+        { tier: "4★", name: "Jade Vista",
+          icon: IMG + "0/01/Weapon_Jade_Vista.png/revision/latest",
+          note: "Cung Battle Pass, chưa có tên tiếng Việt. Tăng Tấn Công hoặc Tinh Thông theo nguyên tố của đồng đội, mạnh nhất khi R5." },
+        { tier: "4★", name: "Cận Vệ Nhà Vua",
+          icon: IMG + "a/a2/Weapon_King%27s_Squire.png/revision/latest",
+          note: "Lựa chọn tiết kiệm, chỉ hợp khi Anastasya đứng sân." },
+        { tier: "4★", name: "Giai Điệu Gió Thoảng",
+          icon: IMG + "e/eb/Weapon_Breezeborne_Refrain.png/revision/latest",
+          note: "Cho kiểu hỗ trợ. Tăng Hiệu quả nạp, E hoặc Q trúng đủ 3 lần thì cả đội được tăng ST Tinh Tú Lấp Lánh. Mạnh nhất khi R5." },
+        { tier: "5★ thay thế", name: "Tiếng Thở Dài Vô Tận",
+          icon: IMG + "a/a5/Weapon_Elegy_for_the_End.png/revision/latest",
+          note: "Cho kiểu hỗ trợ, hợp khi thiếu năng lượng. Buff Tinh Thông và Tấn Công cho cả đội." },
+      ],
+    },
+
+    notes: [],
+  },
+
+  {
+    id: "danica",
+    name: "Danica",
+    title: "Hầu Gái Trưởng Cung Điện Zapolyarny",
+    rarity: 5,
+    element: "electro",
+    weapon: "claymore",
+    role: "Support / Khiên",
+    region: "Snezhnaya",
+    icon: IMG + "2/2d/Danica_Icon.png/revision/latest",
+
+    summary:
+      "Hỗ trợ Lôi cho đội Tinh-Siêu Dẫn: giảm kháng Lôi và Băng của quái, tạo khiên và tăng Tấn Công cả đội. E gọi Mỏ Neo Sấm Sét đánh cùng, đồng đội đánh Lôi hoặc Băng sẽ nạp Quyết Tâm Dọn Dẹp. Đầy 100 thì đổi Danica ra là có khiên.",
+
+    // Tên kỹ năng: genshin-impact.fandom.com/vi/wiki/Danica
+    skills: [
+      {
+        key: "BA",
+        name: "Điển Luật Thuần Khiết",
+        icon: IMG + "0/0f/Claymore_Electro.png/revision/latest",
+        desc: "Tấn Công Thường tối đa 4 lần chém. Trọng Kích tiêu hao thể lực để chém liên tiếp, kết thúc bằng một nhát mạnh.",
+      },
+      {
+        key: "E",
+        name: "Mỏ Neo Càn Quét",
+        icon: IMG + "f/fc/Talent_Scouring_Anchor.png/revision/latest",
+        desc: "Gây ST Lôi diện rộng và gọi Mỏ Neo Sấm Sét trong 25s. Quái gần mỏ neo bị giảm kháng Lôi, khi Danica Tỏa Sáng thì giảm cả kháng Băng 30% (nội tại bậc 1).\nQuyết Tâm Dọn Dẹp đầy mà Danica đang ở ngoài sân: đổi ra sẽ tạo Khiên Hoàng Gia theo Tấn Công, vào hình thái Cận Vệ Hoàng Gia.\nĐầy khi đang đứng sân: bấm E để vào hình thái Người Dọn Dẹp và đánh chính.",
+      },
+      {
+        key: "Q",
+        name: "Lễ Nghi Tẩy Trần",
+        icon: IMG + "b/bd/Talent_Rite_to_Cleanse_the_World.png/revision/latest",
+        desc: "Đánh 5 đợt ST Lôi diện rộng. Trong 20s sau đó, nếu đang ở hình thái Cận Vệ Hoàng Gia thì cả đội được tăng Tấn Công theo Tấn Công của Danica. Tốn 60 năng lượng, hồi chiêu 18s.",
+      },
+    ],
+
+    build: {
+      stats: [
+        { label: "Tấn Công", target: "4.000",
+          note: "Đạt 4.000 là buff Tấn Công của Q tối đa (+400 cho cả đội ở cấp 10). Nội tại tăng 14% sát thương gốc Tinh-Siêu Dẫn thì chỉ cần 2.000." },
+        { label: "Hiệu quả nạp", target: "~140–160%",
+          note: "Mức cho đội có 2 nhân vật Lôi. Nếu Danica là Lôi duy nhất thì cần nhiều hơn hẳn." },
+      ],
+      artifacts: [
+        { set: "Thiên Nham Vững Chắc", pieces: 4,
+          icon: IMG + "5/51/Item_Flower_of_Accolades.png/revision/latest",
+          note: "2 món: +20% HP.\n4 món: E trúng quái thì cả đội +20% Tấn Công và khiên dày hơn 30%, đứng ngoài sân vẫn kích hoạt." },
+        { set: "Trái Tim Lửa Nung", pieces: 4,
+          icon: IMG + "e/ef/Item_Foundryman%27s_Conjecture.png/revision/latest",
+          note: "Dùng khi chưa ai trong đội mang bộ này.\n4 món: cả đội +50% ST Tinh Tú Lấp Lánh." },
+      ],
+      mainStats: [
+        { slot: "Đồng hồ", stat: "% Tấn Công", note: "Đổi sang % Hiệu Quả Nạp nếu thiếu năng lượng." },
+        { slot: "Ly",      stat: "% Tấn Công" },
+        { slot: "Nón",     stat: "% Tấn Công" },
+      ],
+      weapons: [
+        { tier: "Trấn", name: "Torrents of Spring",
+          icon: IMG + "2/23/Weapon_Torrents_of_Spring.png/revision/latest",
+          note: "Vũ khí riêng, wiki chưa có tên tiếng Việt. Tăng Tấn Công và ST Tinh-Siêu Dẫn cho người đứng sân." },
+        { tier: "5★ thay thế", name: "Đường Cùng Của Sói",
+          icon: IMG + "4/4f/Weapon_Wolf%27s_Gravestone.png/revision/latest",
+          note: "Tăng nhiều Tấn Công, dễ chạm mốc 4.000." },
+        { tier: "4★", name: "Nhát Chém Cứu Rỗi",
+          icon: IMG + "2/27/Weapon_Blade_of_Atonement.png/revision/latest",
+          note: "Vũ khí rèn Snezhnaya." },
+        { tier: "4★", name: "Đại Kiếm Tây Phong",
+          icon: IMG + "9/9c/Weapon_Favonius_Greatsword.png/revision/latest",
+          note: "Chọn khi Danica hoặc cả đội thiếu năng lượng." },
+        { tier: "4★", name: "Blazing Lionfang",
+          icon: IMG + "9/96/Weapon_Blazing_Lionfang.png/revision/latest",
+          note: "Vũ khí miễn phí từ sự kiện 7.3, chưa có tên tiếng Việt." },
+      ],
+    },
+
+    notes: [],
+  },
+
   // ---- Nhân vật phụ: điền thêm build / rotation sau ----
   { id: "traveler-cryo", name: "Nhà Lữ Hành (Băng)", rarity: 5, element: "cryo", weapon: "sword", role: "Sub-DPS", region: "Snezhnaya",
     icon: IMG + "5/59/Traveler_Icon.png/revision/latest",
@@ -757,6 +920,87 @@ const TEAMS = [
         warn: "Đừng chậm quá 6s sau Q, vì hết khoảng đó E quay về bản thường và mất đòn Đoạn Kết Ánh Bình Minh." },
       { char: "sandrone", actions: ["E", "Q", "CA giữ"],
         why: "Đổi Sandrone ra sân để nhận dần các tầng Lộng Lẫy từ Odette (mỗi giây một tầng, mỗi tầng +15% sát thương Tinh Tú Lấp Lánh), rồi xả E, Q và giữ trọng kích. Bóng Hình của Odette và Tugarin của Alyosha vẫn đánh từ ngoài sân, giữ cho Tinh-Siêu Dẫn nổ liên tục." },
+    ],
+  },
+
+  {
+    name: "Tinh-Siêu Dẫn · Anastasya",
+    members: ["anastasya", "odette", "alyosha", "danica"],
+    rotation: [
+      { char: "danica", actions: ["E"],
+        why: "Chỉ cần ở vòng đầu tiên, để Mỏ Neo Sấm Sét có sẵn và bắt đầu nạp Quyết Tâm Dọn Dẹp." },
+      { char: "odette", actions: ["E x2"],
+        why: "E đầu gọi Bóng Hình Độc Diễn, bấm lần nữa để múa đôi. Băng của Odette gặp Lôi sẽ tạo Vùng Trục Sao, đồng thời nạp Quyết Tâm Dọn Dẹp cho Danica." },
+      { char: "danica", actions: ["Q"],
+        why: "Đổi Danica ra lúc Quyết Tâm Dọn Dẹp đã đầy sẽ tự tạo khiên và vào hình thái Cận Vệ Hoàng Gia, rồi bấm Q để tăng Tấn Công cho cả đội.",
+        warn: "Nếu đổi ra mà không thấy khiên là Quyết Tâm chưa đầy, lúc đó Q sẽ không buff Tấn Công." },
+      { char: "alyosha", actions: ["E", "Q"],
+        why: "Bấm E gắn Dấu Ấn Săn Bắn rồi bật Q gọi Tugarin. Alyosha đánh Lôi từ ngoài sân, và khi Tugarin cắn trúng quái có dấu thì Anastasya được tăng Tấn Công." },
+      { char: "anastasya", actions: ["E giữ", "BA x3", "Q"],
+        why: "Giữ E để cầm Thương Thần Thánh, đánh thường 3 cái rồi bấm Q để Phong Ấn đồng đội." },
+      { char: "anastasya", actions: ["BA x5", "E", "BA x5", "E x2"],
+        why: "Đánh thường để Phong Ấn hết nhanh. Mỗi lần bấm E, hoặc bấm vào đồng đội vừa hết Phong Ấn, là tung một đòn Hủy Diệt, đủ 3 đòn là xong vòng.",
+        warn: "Lúc này bấm vào đồng đội là tung đòn chứ chưa đổi người, đừng bấm dồn hai lần." },
+    ],
+  },
+
+  {
+    name: "Tinh-Siêu Dẫn · Anastasya (không Odette)",
+    members: ["anastasya", "diona", "alyosha", "danica"],
+    note: "Thay Diona được bằng một trong các bạn sau:\nNhà Lữ Hành (Băng): vẫn đủ 2 Băng, còn tăng thêm sát thương gốc Tinh-Siêu Dẫn.\nQiqi: vẫn đủ 2 Băng, hồi máu tốt nhưng gần như không thêm buff.\nMitya: thêm sát thương Lôi, nhưng Anastasya là Băng duy nhất nên cần nạp nhiều hơn hẳn.\nSucrose: gom quái và chia Tinh Thông, cũng cần nạp nhiều hơn.",
+    rotation: [
+      { char: "danica", actions: ["E"],
+        why: "Chỉ cần ở vòng đầu tiên, để Mỏ Neo Sấm Sét có sẵn và bắt đầu nạp Quyết Tâm Dọn Dẹp." },
+      { char: "diona", actions: ["E giữ", "Q"],
+        why: "Diona thay Odette làm nhân vật Băng thứ hai, vừa đỡ nạp năng lượng cho Anastasya vừa hồi máu. Băng của Diona gặp Lôi từ mỏ neo sẽ tạo Vùng Trục Sao, đồng thời nạp Quyết Tâm Dọn Dẹp cho Danica." },
+      { char: "danica", actions: ["Q"],
+        why: "Đổi Danica ra lúc Quyết Tâm Dọn Dẹp đã đầy sẽ tự tạo khiên và vào hình thái Cận Vệ Hoàng Gia, rồi bấm Q để tăng Tấn Công cho cả đội.",
+        warn: "Nếu đổi ra mà không thấy khiên là Quyết Tâm chưa đầy, lúc đó Q sẽ không buff Tấn Công." },
+      { char: "alyosha", actions: ["E", "Q"],
+        why: "Bấm E gắn Dấu Ấn Săn Bắn rồi bật Q gọi Tugarin. Alyosha đánh Lôi từ ngoài sân, và khi Tugarin cắn trúng quái có dấu thì Anastasya được tăng Tấn Công." },
+      { char: "anastasya", actions: ["E giữ", "BA x3", "Q"],
+        why: "Giữ E để cầm Thương Thần Thánh, đánh thường 3 cái rồi bấm Q để Phong Ấn đồng đội." },
+      { char: "anastasya", actions: ["BA x5", "E", "BA x5", "E x2"],
+        why: "Đánh thường để Phong Ấn hết nhanh. Mỗi lần bấm E, hoặc bấm vào đồng đội vừa hết Phong Ấn, là tung một đòn Hủy Diệt, đủ 3 đòn là xong vòng.",
+        warn: "Lúc này bấm vào đồng đội là tung đòn chứ chưa đổi người, đừng bấm dồn hai lần." },
+    ],
+  },
+
+  {
+    name: "Tinh-Siêu Dẫn · Sandrone (có Anastasya)",
+    members: ["sandrone", "odette", "anastasya", "danica"],
+    note: "Anastasya chơi hỗ trợ. Đội có 3 nhân vật Băng nên Danica cần khá nhiều Hiệu quả nạp, khoảng 190% nếu cầm Đại Kiếm Tây Phong.",
+    rotation: [
+      { char: "danica", actions: ["E"],
+        why: "Chỉ cần ở vòng đầu tiên, để Mỏ Neo Sấm Sét có sẵn và bắt đầu nạp Quyết Tâm Dọn Dẹp." },
+      { char: "odette", actions: ["E x2"],
+        why: "E đầu gọi Bóng Hình Độc Diễn, bấm lần nữa để múa đôi. Băng của Odette gặp Lôi từ mỏ neo sẽ tạo Vùng Trục Sao." },
+      { char: "danica", actions: ["Q"],
+        why: "Đổi Danica ra lúc Quyết Tâm Dọn Dẹp đã đầy sẽ tự tạo khiên và vào hình thái Cận Vệ Hoàng Gia, rồi bấm Q để tăng Tấn Công cho cả đội." },
+      { char: "anastasya", actions: ["Q", "E"],
+        why: "Bật Q để tăng sát thương Tinh Tú Lấp Lánh cho cả đội, rồi nhấn E gọi Vương Miện Sao Nhạt. E còn cho cả đội thêm ST Bạo Kích.",
+        warn: "Ở đội này chỉ nhấn E, đừng giữ. Giữ E là Anastasya chuyển sang đứng sân đánh chính." },
+      { char: "sandrone", actions: ["CA giữ", "E", "CA giữ", "E", "Q"],
+        why: "Giữ trọng kích rồi bấm E để hạ Công Suất Giải Mã, làm hai lượt như vậy và kết thúc bằng Q. Vương Miện của Anastasya và Bóng Hình của Odette vẫn đánh từ ngoài sân." },
+    ],
+  },
+
+  {
+    name: "Tinh-Siêu Dẫn · Mitya (có Anastasya)",
+    members: ["mitya", "odette", "anastasya", "danica"],
+    note: "Anastasya chơi hỗ trợ. Đây là thứ tự cho vòng đầu tiên, từ vòng sau Mitya ra xả Kích Nổ Biến Đổi và giữ E trước rồi mới tới Odette.",
+    rotation: [
+      { char: "anastasya", actions: ["E", "Q"],
+        why: "Nhấn E gọi Vương Miện Sao Nhạt rồi bật Q, để Băng đánh từ ngoài sân và cả đội được buff.",
+        warn: "Chỉ nhấn E, đừng giữ. Giữ E là Anastasya chuyển sang đứng sân đánh chính." },
+      { char: "danica", actions: ["E"],
+        why: "Gọi Mỏ Neo Sấm Sét để bắt đầu nạp Quyết Tâm Dọn Dẹp." },
+      { char: "odette", actions: ["E x2"],
+        why: "E đầu gọi Bóng Hình Độc Diễn, bấm lần nữa để múa đôi, thêm Băng cho đội." },
+      { char: "danica", actions: ["Q"],
+        why: "Đổi Danica ra lúc Quyết Tâm Dọn Dẹp đã đầy sẽ tự tạo khiên và vào hình thái Cận Vệ Hoàng Gia, rồi bấm Q để tăng Tấn Công cho cả đội. Mitya dùng chủ yếu Tinh Thông nên được lợi từ Tấn Công ít hơn, nhưng khiên và giảm kháng vẫn rất đáng." },
+      { char: "mitya", actions: ["E giữ", "CA giữ", "Q", "CA giữ", "BA x2", "CA giữ"],
+        why: "Giữ E tạo Lõi Dò Tìm Quá Tải, rồi xen kẽ giữ trọng kích để xả Tín Hiệu Biến Đổi, bấm Q để có ngay 3 tín hiệu mới." },
     ],
   },
 
