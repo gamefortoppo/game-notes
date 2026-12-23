@@ -89,6 +89,8 @@ const CHARACTERS = [
 
     build: {
       stats: [
+        { label: "Chiến Ý khi bấm Q", target: "200 (đầy)",
+          note: "Lúc bấm Q, Chiến Ý càng nhiều thì người đứng sân càng được tăng sát thương, đầy 200 là +40%. Buff giảm dần trong 20s." },
         { label: "Tỷ lệ bạo kích", target: "~60%",
           note: "Bộ 4 Bí Điển Obsidian cho thêm 40%, đạt 100%." },
         { label: "Hiệu quả nạp", target: "Không cần", bad: true,
@@ -163,6 +165,8 @@ const CHARACTERS = [
 
     build: {
       stats: [
+        { label: "Tấn Công", target: "2.000+",
+          note: "Đạt 2.000 là hai nội tại theo Tấn Công đã tối đa: Sandrone được +160 Tinh Thông, còn sát thương gốc Tinh-Siêu Dẫn và Tinh-Khuếch Tán của cả đội +14%. Cao hơn nữa thì hai buff này đứng yên, nhưng đòn đánh vẫn mạnh thêm." },
         { label: "Bạo kích", target: "70% / 140%+",
           note: "Tỷ lệ bạo kích / ST bạo kích. Sandrone cần bạo kích đều cho cả chuỗi tia của Fagio lẫn chiêu Q." },
         { label: "Hiệu quả nạp", target: "~120–130%",
@@ -460,7 +464,7 @@ const CHARACTERS = [
         { label: "Bạo kích", target: "~50% / 200%+",
           note: "Tỷ lệ bạo kích / ST bạo kích. Nội tại bậc 4 cộng thêm tới 20% Tỷ Lệ Bạo Kích khi Mitya tạo tín hiệu, nên không cần dồn quá nhiều Tỷ Lệ Bạo Kích ở dòng phụ." },
         { label: "Tinh Thông Nguyên Tố", target: "300–500",
-          note: "Đòn Kích Nổ Biến Đổi tính sát thương theo Tinh Thông, nên Tinh Thông càng cao thì Mitya đánh càng đau." },
+          note: "Đòn Kích Nổ Biến Đổi tính sát thương theo Tinh Thông, nên Tinh Thông càng cao thì Mitya đánh càng đau. Đạt 500 thì buff cho đội tối đa: sát thương gốc Tinh-Siêu Dẫn +14%." },
         { label: "Hiệu quả nạp", target: "~120%",
           note: "Q chỉ tốn 60 năng lượng, nạp vừa đủ để có Q mỗi vòng là được." },
       ],
@@ -532,7 +536,7 @@ const CHARACTERS = [
     build: {
       stats: [
         { label: "Tấn Công", target: "2.800–3.000+",
-          note: "Phần Tấn Công vượt quá 1000 tăng sát thương Tinh Tú Lấp Lánh của chính Odette (tối đa +30%). Nội tại Chúc Phúc Tinh Tú cũng tăng sát thương gốc Tinh-Siêu Dẫn và Tinh-Khuếch Tán của cả đội theo Tấn Công của Odette (tối đa +14%)." },
+          note: "Có hai mốc. Đạt 2.000 thì phần buff cho đội tối đa: sát thương gốc Tinh-Siêu Dẫn và Tinh-Khuếch Tán +14%. Đạt 3.000 thì phần buff cho riêng Odette tối đa: sát thương Tinh Tú Lấp Lánh do Odette gây ra +30%." },
         { label: "Tỷ lệ bạo kích", target: "~70–85%",
           note: "Bóng Hình Độc Diễn đánh liên tục từ ngoài sân nên cần bạo kích ổn định. Odette đột phá đã tăng ST Bạo Kích, nên dòng phụ ưu tiên Tỷ Lệ Bạo Kích." },
         { label: "Hiệu quả nạp", target: "~140–160%",
@@ -646,13 +650,29 @@ const CHARACTERS = [
 
   // ---- Nhân vật phụ: điền thêm build / rotation sau ----
   { id: "traveler-cryo", name: "Nhà Lữ Hành (Băng)", rarity: 5, element: "cryo", weapon: "sword", role: "Sub-DPS", region: "Snezhnaya",
-    icon: IMG + "5/59/Traveler_Icon.png/revision/latest" },
+    icon: IMG + "5/59/Traveler_Icon.png/revision/latest",
+    build: { stats: [
+      { label: "Tấn Công", target: "2.000+",
+        note: "Đạt 2.000 thì buff cho đội tối đa: sát thương gốc Tinh-Siêu Dẫn và Tinh-Khuếch Tán +7%." },
+    ] } },
   { id: "xilonen", name: "Xilonen", rarity: 5, element: "geo",  weapon: "sword",    role: "Support", region: "Natlan",
-    icon: IMG + "a/ab/Xilonen_Icon.png/revision/latest" },
+    icon: IMG + "a/ab/Xilonen_Icon.png/revision/latest",
+    build: { stats: [
+      { label: "Phòng Ngự", target: "Càng cao càng tốt",
+        note: "Sát thương và lượng hồi máu của Xilonen đều tính theo Phòng Ngự. Riêng phần giảm kháng của quái thì mạnh lên theo cấp E." },
+    ] } },
   { id: "bennett", name: "Bennett", rarity: 4, element: "pyro", weapon: "sword",    role: "Support", region: "Mondstadt",
-    icon: IMG + "7/79/Bennett_Icon.png/revision/latest" },
+    icon: IMG + "7/79/Bennett_Icon.png/revision/latest",
+    build: { stats: [
+      { label: "Tấn Công cơ bản", target: "Càng cao càng tốt",
+        note: "Buff Tấn Công của Q chỉ tính theo Tấn Công của bản thân Bennett cộng với vũ khí, nên hãy chọn vũ khí có Tấn Công cơ bản cao. Tấn Công từ thánh di vật không làm buff mạnh hơn. Lượng hồi máu thì tính theo Giới hạn HP." },
+    ] } },
   { id: "citlali", name: "Citlali", rarity: 5, element: "cryo", weapon: "catalyst", role: "Support", region: "Natlan",
-    icon: IMG + "d/dd/Citlali_Icon.png/revision/latest" },
+    icon: IMG + "d/dd/Citlali_Icon.png/revision/latest",
+    build: { stats: [
+      { label: "Tinh Thông Nguyên Tố", target: "Càng cao càng tốt",
+        note: "Độ dày khiên và sát thương cộng thêm của Citlali đều tính theo Tinh Thông." },
+    ] } },
 ];
 
 // =============================================================

@@ -9,7 +9,7 @@ quy trình đối chiếu wiki, mẫu dữ liệu, lệnh tra fandom, kiểm tra
 
 ## Đã có
 Hướng dẫn đầy đủ: Mavuika, Sandrone, Alyosha, Diona, Sucrose, Mitya, Odette, Mizuki.
-Nhân vật phụ (chưa có ghi chú): Xilonen, Bennett, Citlali, Nhà Lữ Hành (Băng).
+Nhân vật phụ (mới có mốc chỉ số): Xilonen, Bennett, Citlali, Nhà Lữ Hành (Băng).
 Đội (TEAMS): Tan Chảy · Mavuika, Tinh-Siêu Dẫn · Sandrone / Mitya / Odette, Tinh-Khuếch Tán · Mizuki.
 Mitya (ra 04/11/2026): wiki vi chưa có trang kỹ năng; vũ khí Starsealed Edict và các tên "Lõi Dò Tìm",
 "Tín Hiệu Biến Đổi"… là tạm dịch, cập nhật khi wiki vi có.
