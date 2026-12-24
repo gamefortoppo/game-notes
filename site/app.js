@@ -42,8 +42,18 @@
     : null;
   const txt = s => {
     const h = esc(s).replace(/\n/g, "<br>");
-    return glossRe ? h.replace(glossRe, m => `<span class="term" tabindex="0" data-term="${m}">${m}</span>`) : h;
+    return glossRe ? h.replace(glossRe, m => `${termIcon(m)}<span class="term" tabindex="0" data-term="${m}">${m}</span>`) : h;
   };
+
+  // Icon buff / ấn như trong game (MARKS), để nhận ra lúc đang đánh
+  const MARK = typeof MARKS === "object" && MARKS ? MARKS : {};
+  const markIcon = m => `<span class="mi"${m.color ? ` style="--m:${m.color}"` : ""}><img src="${esc(m.icon)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`;
+  function termIcon(term) {
+    const m = Object.values(MARK).find(x => x.term === term);
+    return m ? markIcon(m) : "";
+  }
+  const marks = list => !list?.length ? "" : `<ul class="marks">${list.map(k => typeof k === "string" ? MARK[k] : k).filter(Boolean).map(m =>
+    `<li>${markIcon(m)}<div><b>${esc(m.name)}</b>${m.time ? ` <span class="mt">${esc(m.time)}</span>` : ""}<div>${esc(m.desc)}</div></div></li>`).join("")}</ul>`;
 
   // ---------- Danh sách ----------
   function renderList(q = "") {
@@ -107,6 +117,7 @@
               <span class="n">${i + 1}</span>
               <div class="head"><span class="who${r.char === c.id ? " me" : ""}">${esc(rc.name)}</span>${keys(r.actions)}</div>
               ${r.why ? `<p class="why">${txt(r.why)}</p>` : ""}
+              ${marks(r.marks)}
               ${r.warn ? `<div class="warn"><b>Chú ý:</b> ${txt(r.warn)}</div>` : ""}
             </li>`; }).join("")}
         </ol>

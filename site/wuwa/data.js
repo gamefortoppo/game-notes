@@ -56,7 +56,7 @@ const GLOSSARY = {
   "Havoc Bane": "Trạng thái xấu hệ Havoc: giảm phòng thủ của quái, nên cả đội đánh đau hơn.",
   "Off-Tune": "Thanh ẩn thứ hai của quái, đầy dần khi đội đánh trúng. Đầy thì quái vào Mistune.",
   "Mistune": "Lúc thanh Off-Tune của quái đã đầy, bấm được Tune Break.",
-  "Tune Break": "Đòn đặc biệt bấm khi quái đang Mistune (PlayStation là nút O): thêm sát thương, với quái mạnh còn ngắt đòn của nó. Dùng xong thanh Off-Tune về lại từ đầu.",
+  "Tune Break": "Đòn đặc biệt bấm khi quái đang Mistune (PlayStation là nút O): thêm sát thương, với quái mạnh còn ngắt đòn của nó, dùng xong thanh Off-Tune về lại từ đầu. Đổi người thì nút vẫn còn, nên để dành tới lượt chủ lực. Quái thường thì không cần bấm.",
   "Tune Rupture": "Một loại Shifting. Quái mang nó mà ăn Tune Break sẽ thành Interfered, và nhân vật đáp lại được đánh thêm một đòn đặc biệt.",
   "Tune Strain": "Một loại Shifting. Quái mang nó mà ăn Tune Break sẽ thành Interfered, và nhân vật đáp lại gây thêm sát thương lên quái, càng đông càng mạnh.",
   "Shifting": "Dấu mà một số nhân vật gắn lên quái trong lúc tích Off-Tune, để chuẩn bị cho Tune Break. Mỗi quái chỉ mang một loại.",
@@ -269,7 +269,26 @@ const CHARACTERS = [
 // Đa số buff Outro chỉ cho người vào ngay sau và mất khi đổi người, nên thứ tự đứng sân rất quan trọng.
 const s = (char, actions, why, warn) => ({ char, actions: actions.split(", "), why, ...(warn && { warn }) });
 
-const TUNE_BREAK = "Trong lúc đánh, quái đầy thanh Off-Tune sẽ vào Mistune và game hiện nút Tune Break (PlayStation là nút O), bấm để thêm một đòn lớn. Đổi người thì nút vẫn còn khi quái chưa hết Mistune, nên để dành tới lượt chủ lực, lúc buff đã đủ. Thấy sắp mất thì bấm luôn. Quái thường thì không cần bấm, một số kỹ năng đánh trúng là tự nổ.";
+// Icon buff / ấn: icon trạng thái xấu và Tune lấy từ wiki, còn lại dùng icon kỹ năng và bộ Echo
+const WIKI = "https://static.wikia.nocookie.net/wutheringwaves/images/";
+const role = (path, color, term) => ({ icon: `${WIKI}${path}/revision/latest`, color, term });
+const skillIcon = (who, name) => ASSETS.skill[who]?.[name];
+const MARKS = {
+  electro: role("2/29/Icon_Electro_Flare_%28Role%29.png", "#6b4aa0", "Electro Flare"),
+  fusion: role("6/66/Icon_Fusion_Burst_%28Role%29.png", "#a04e2c", "Fusion Burst"),
+  glacio: role("3/38/Icon_Glacio_Chafe_%28Role%29.png", "#2c6f9c", "Glacio Chafe"),
+  aero: role("f/ff/Icon_Aero_Erosion_%28Role%29.png", "#2f8a6a", "Aero Erosion"),
+  havoc: role("3/35/Icon_Havoc_Bane_%28Role%29.png", "#8a3a58", "Havoc Bane"),
+  spectro: role("5/5f/Icon_Spectro_Frazzle_%28Role%29.png", "#8f7a2a", "Spectro Frazzle"),
+  rupture: { ...role("3/3a/Icon_Tune_Rupture_Response.png", "", "Tune Rupture"), name: "Tune Rupture - Shifting", time: "trên quái", desc: "Thấy dấu này rồi thì Tune Break mới có người đáp lại." },
+  strain: role("f/f5/Icon_Tune_Strain_Response.png", "", "Tune Strain"),
+  mornyeOutro: { icon: skillIcon("Mornye", "Recursion"), name: "Outro của Mornye", time: "30s", desc: "Cả đội +25% sát thương." },
+  halo: { icon: ASSETS.set["Halo of Starry Radiance"], name: "Halo of Starry Radiance", time: "4s, hồi máu là làm mới", desc: "Cả đội tăng Tấn Công." },
+  lynaeOutro: { icon: skillIcon("Lynae", "Let's Hit the Road!"), name: "Outro của Lynae", time: "14s, đổi người là mất", desc: "Người vào sau +15% sát thương, +25% sát thương nộ." },
+  pact: { icon: ASSETS.set["Pact of Neonlight Leap"], name: "Pact of Neonlight Leap", time: "15s, đổi người là mất", desc: "Người vào sau tăng Tấn Công." },
+  trail: { icon: ASSETS.set["Trailblazing Star"], name: "Trailblazing Star", time: "8s", desc: "Aemeath +20% tỷ lệ bạo kích, +20% ST Fusion. Sắp bấm Finale thì buff này phải đang sáng." },
+};
+
 
 // Các lượt dùng lại ở nhiều đội
 const MORNYE = s("mornye", "Vào sân, Đánh x3, Kỹ năng, Giữ đánh, Nộ, Echo, Rời sân",
@@ -321,7 +340,7 @@ const TEAMS = [
   {
     name: "Đội · Augusta",
     members: ["augusta", "iuno", "verina"],
-    note: "Đội đơn giản, không cần trạng thái xấu hay cơ chế riêng nào: hai người dồn buff cho trọng kích của Augusta.\n\nThiếu Iuno thì dùng Mortefi hoặc Rebecca, thiếu Verina thì dùng Shorekeeper.\n\n" + TUNE_BREAK,
+    note: "Đội đơn giản, không cần trạng thái xấu hay cơ chế riêng nào: hai người dồn buff cho trọng kích của Augusta.\n\nThiếu Iuno thì dùng Mortefi hoặc Rebecca, thiếu Verina thì dùng Shorekeeper.",
     rotation: [
       VERINA,
       s("iuno", "Vào sân, Kỹ năng, Nộ, Nhảy, Né, Đánh, Kỹ năng, Đánh x3, Kỹ năng, Giữ đánh, Rời sân",
@@ -336,7 +355,7 @@ const TEAMS = [
   {
     name: "Đội · Lucy",
     members: ["lucy", "rebecca", "mornye"],
-    note: "Đội xoay quanh Hack: Lucy và Rebecca gắn Hack - Shifting lên quái, rồi các buff của hai người ăn theo trạng thái đó. Không phải bấm thêm nút nào, đánh đúng chuỗi là tự gắn.\n\nĐầu trận cho Lucy bấm nộ trước (chọn 5 chương trình đầu) rồi đổi ra, để quái dính hiệu ứng yếu đi ngay từ đầu.\n\nThiếu Mornye thì dùng Shorekeeper hoặc Verina.\n\n" + TUNE_BREAK,
+    note: "Đội xoay quanh Hack: Lucy và Rebecca gắn Hack - Shifting lên quái, rồi các buff của hai người ăn theo trạng thái đó. Không phải bấm thêm nút nào, đánh đúng chuỗi là tự gắn.\n\nĐầu trận cho Lucy bấm nộ trước (chọn 5 chương trình đầu) rồi đổi ra, để quái dính hiệu ứng yếu đi ngay từ đầu.\n\nThiếu Mornye thì dùng Shorekeeper hoặc Verina.",
     rotation: [
       MORNYE,
       s("rebecca", "Vào sân, Nhảy, Đánh trên không, Kỹ năng, Né, Đánh, Giữ đánh x2, Nộ, Rời sân",
@@ -351,16 +370,16 @@ const TEAMS = [
     members: ["aemeath", "lynae", "mornye"],
     note: "Đội xoay quanh Tune Rupture. Lynae và Aemeath chọn chế độ Rupture để gắn Tune Rupture - Shifting lên quái. Gắn được thì Echo và vũ khí của Aemeath mới bật buff.\n\nKhi quái vào Mistune thì game hiện nút Tune Break (PlayStation là nút O). Đừng bấm khi Lynae chưa đánh, vì quái chưa có Shifting. Đẹp nhất là để tới lượt Aemeath: bấm một cái, quái chuyển sang Interfered, và Mornye, Lynae, Aemeath mỗi người đánh thêm được đòn đặc biệt lên nó.",
     rotation: [
-      MORNYE, LYNAE,
-      s("aemeath", "Vào sân, Đánh x2, Nộ, Đánh x3, Kỹ năng, Đánh x3, Kỹ năng, Giữ đánh, Nộ, Rời sân",
+      MORNYE, { ...LYNAE, marks: ["rupture"] },
+      { ...s("aemeath", "Vào sân, Đánh x2, Nộ, Đánh x3, Kỹ năng, Đánh x3, Kỹ năng, Giữ đánh, Nộ, Rời sân",
         "Nộ đầu đổi sang dạng Mech và mở đường tích Forte. Hai cụm đánh rồi kỹ năng là để đủ điều kiện cho nộ thứ hai, Finale, đòn mạnh nhất của cả đội.",
-        "Đây là lúc bấm Tune Break đẹp nhất: bấm O ngay trước Finale, vì đòn đáp lại cộng thêm tầng làm Finale mạnh hơn. Bấm Đánh ngay sau O để ra luôn đòn thứ ba, rồi đánh tiếp chuỗi. Đòn đáp lại của cả ba người tự ra, không phải bấm gì thêm."),
+        "Đây là lúc bấm Tune Break đẹp nhất: bấm O ngay trước Finale, vì đòn đáp lại cộng thêm tầng làm Finale mạnh hơn. Bấm Đánh ngay sau O để ra luôn đòn thứ ba, rồi đánh tiếp chuỗi. Đòn đáp lại của cả ba người tự ra, không phải bấm gì thêm."), marks: ["trail"] },
     ],
   },
   {
     name: "Đội · Phrolova",
     members: ["phrolova", "cantarella", "qiuyuan"],
-    note: "Đội xoay quanh sát thương Echo. Qiuyuan đứng ngay trước Phrolova để đưa buff Echo.\n\nCũng có cách xoay Phrolova → Qiuyuan → Cantarella, để Qiuyuan ăn buff trọng kích của Phrolova và Phrolova ăn buff Havoc của Cantarella. Thử cả hai, cách nào thuận tay thì dùng.\n\nThiếu Qiuyuan thì dùng Shorekeeper hoặc Roccia.\n\n" + TUNE_BREAK,
+    note: "Đội xoay quanh sát thương Echo. Qiuyuan đứng ngay trước Phrolova để đưa buff Echo.\n\nCũng có cách xoay Phrolova → Qiuyuan → Cantarella, để Qiuyuan ăn buff trọng kích của Phrolova và Phrolova ăn buff Havoc của Cantarella. Thử cả hai, cách nào thuận tay thì dùng.\n\nThiếu Qiuyuan thì dùng Shorekeeper hoặc Roccia.",
     rotation: [
       s("cantarella", "Vào sân, Kỹ năng, Nộ, Giữ đánh, Kỹ năng, Đánh x3, Kỹ năng, Echo, Rời sân",
         "Cantarella đi đầu, lo hồi máu, làm chậm quái và đánh phụ. Echo để cuối rồi đổi người."),
@@ -375,7 +394,7 @@ const TEAMS = [
   {
     name: "Đội · Carlotta",
     members: ["carlotta", "lynae", "mornye"],
-    note: "Carlotta dồn sát thương vào nộ, hợp với buff nộ của Lynae. Lynae chọn chế độ nào cũng được, vì Mornye đáp lại cả Tune Rupture lẫn Tune Strain.\n\nVào trận cho Carlotta dùng kỹ năng hai lần để tích Substance rồi đổi ra, chỉ cần làm một lần.\n\nThiếu Lynae thì dùng Zhezhi hoặc Cantarella.\n\n" + TUNE_BREAK,
+    note: "Carlotta dồn sát thương vào nộ, hợp với buff nộ của Lynae. Lynae chọn chế độ nào cũng được, vì Mornye đáp lại cả Tune Rupture lẫn Tune Strain.\n\nVào trận cho Carlotta dùng kỹ năng hai lần để tích Substance rồi đổi ra, chỉ cần làm một lần.\n\nThiếu Lynae thì dùng Zhezhi hoặc Cantarella.",
     rotation: [
       MORNYE, LYNAE,
       s("carlotta", "Vào sân, Kỹ năng x2, Nhảy, Đánh trên không, Giữ đánh, Nộ x6, Kỹ năng x2, Rời sân",
@@ -386,7 +405,7 @@ const TEAMS = [
   {
     name: "Đội · Calcharo",
     members: ["calcharo", "lynae", "mornye"],
-    note: "Calcharo đánh bằng nộ nên ăn trọn buff nộ của Lynae. Lynae chọn chế độ nào cũng được.\n\nThiếu Lynae thì dùng Yinlin, thiếu Mornye thì dùng Shorekeeper hoặc Verina.\n\n" + TUNE_BREAK,
+    note: "Calcharo đánh bằng nộ nên ăn trọn buff nộ của Lynae. Lynae chọn chế độ nào cũng được.\n\nThiếu Lynae thì dùng Yinlin, thiếu Mornye thì dùng Shorekeeper hoặc Verina.",
     rotation: [
       MORNYE, LYNAE,
       s("calcharo", "Echo, Vào sân, Kỹ năng, Nộ, Giữ đánh, Đánh x5, Giữ đánh, Đánh x5, Giữ đánh, Rời sân",
@@ -397,7 +416,7 @@ const TEAMS = [
   {
     name: "Đội · Lingyang",
     members: ["lingyang", "lynae", "mornye"],
-    note: "Lynae và Mornye là hai người buff chung, dùng được cho Lingyang dù phần buff nộ của Lynae không phát huy hết. Bản ít tốn hơn là Lingyang, Sanhua và Verina.\n\n" + TUNE_BREAK,
+    note: "Lynae và Mornye là hai người buff chung, dùng được cho Lingyang dù phần buff nộ của Lynae không phát huy hết. Bản ít tốn hơn là Lingyang, Sanhua và Verina.",
     rotation: [
       MORNYE, LYNAE,
       s("lingyang", "Vào sân, Nộ, Giữ đánh, Đánh, Kỹ năng, Đánh, Kỹ năng, Đánh, Rời sân",
@@ -419,7 +438,7 @@ const TEAMS = [
   {
     name: "Đội · Hiyuki",
     members: ["hiyuki", "lynae", "suisui"],
-    note: "Đội xoay quanh Glacio Chafe, trạng thái làm quái chậm dần và đóng băng khi đủ tầng. Hiyuki gắn nó, và bộ Echo của Hiyuki lẫn Suisui đều bật khi quái dính.\n\nĐứng ngoài giao chiến 4 giây trước khi vào để Hiyuki có thêm Snowforged Blade.\n\nThiếu Suisui thì dùng Chisa.\n\n" + TUNE_BREAK,
+    note: "Đội xoay quanh Glacio Chafe, trạng thái làm quái chậm dần và đóng băng khi đủ tầng. Hiyuki gắn nó, và bộ Echo của Hiyuki lẫn Suisui đều bật khi quái dính.\n\nĐứng ngoài giao chiến 4 giây trước khi vào để Hiyuki có thêm Snowforged Blade.\n\nThiếu Suisui thì dùng Chisa.",
     rotation: [
       s("suisui", "Vào sân, Kỹ năng, Đánh x4, Nộ, Rời sân", "Suisui đi đầu, hồi máu và cho cả đội 25% sát thương trong 30s."),
       LYNAE,
@@ -432,7 +451,7 @@ const TEAMS = [
   {
     name: "Đội · Cartethyia",
     members: ["cartethyia", "rover-aero", "verina"],
-    note: "Đội xoay quanh Aero Erosion, trạng thái làm quái mất máu dần, càng nhiều tầng càng đau. Rover chuyển sang hệ Aero để gắn thêm và nâng số tầng tối đa, còn Cartethyia đánh mạnh hơn lên quái đang dính.\n\nĐội mạnh hơn là Cartethyia, Ciaccona và Chisa.\n\n" + TUNE_BREAK,
+    note: "Đội xoay quanh Aero Erosion, trạng thái làm quái mất máu dần, càng nhiều tầng càng đau. Rover chuyển sang hệ Aero để gắn thêm và nâng số tầng tối đa, còn Cartethyia đánh mạnh hơn lên quái đang dính.\n\nĐội mạnh hơn là Cartethyia, Ciaccona và Chisa.",
     rotation: [
       VERINA,
       s("rover-aero", "Vào sân, Đánh x2, Nộ, Kỹ năng, Đánh x2, Đánh trên không, Kỹ năng, Rời sân",
@@ -448,6 +467,55 @@ const TEAMS = [
 // =============================================================
 //  Trang tự tạo (guides.js) – phần chữ tiếng Việt viết ở đây
 // =============================================================
+// Buff của từng người: outro hiện ở bước rời sân, bộ Echo hiện ở lượt đầu của người đó trong đội
+const outro = (who, skill, time, desc) => ({ icon: skillIcon(who, skill), name: `Outro của ${who.replace(": Electro", "")}`, time, desc });
+const echo = (set, time, desc) => ({ icon: ASSETS.set[set], name: set, time, desc });
+const OUTRO = {
+  mornye: "mornyeOutro", lynae: "lynaeOutro",
+  verina: outro("Verina", "Blossom", "30s", "Cả đội +15% sát thương, người vào sau được hồi máu 6s."),
+  lily: outro("Lily", "Blooming Fragrance", "30s", "Cả đội +25% sát thương."),
+  suisui: outro("Suisui", "Rippling Waters", "30s", "Cả đội +25% sát thương."),
+  suoming: outro("Suoming", "Canopy Rumble", "8s, đổi người là mất", "Người vào sau +20% sát thương Lôi."),
+  "rover-electro": outro("Rover: Electro", "Rumbling Thunders", "20s chờ, 14s khi đã bật", "Người vào sau gắn trạng thái xấu thì được +25% sát thương."),
+  "rover-aero": { ...role("f/ff/Icon_Aero_Erosion_%28Role%29.png", "#2f8a6a"), name: "Outro của Rover", time: "30s", desc: "Đội đánh trúng quái thì số tầng Aero Erosion tối đa +3 trong 10s." },
+  iuno: outro("Iuno", "From Gloom to Gleam", "14s, đổi người là mất", "Người vào sau +50% sát thương trọng kích."),
+  augusta: outro("Augusta", "Battlesong of the Unyielding", "14s, đổi người là mất", "Người vào sau +15% sát thương."),
+  rebecca: outro("Rebecca", "Preem Choom", "14s", "Để lại ụ súng, người vào sau +15% sát thương."),
+  lucy: outro("Lucy", "Countermeasure Program", "14s, đổi người là mất", "Người vào sau +25% sát thương đánh thường."),
+  cantarella: outro("Cantarella", "Gentle Tentacles", "14s, đổi người là mất", "Người vào sau +20% sát thương Havoc, +25% sát thương kỹ năng."),
+  qiuyuan: outro("Qiuyuan", "Strike Before Ready", "14s, đổi người là mất", "Người vào sau +50% sát thương Echo."),
+  phrolova: outro("Phrolova", "Unfinished Piece", "14s, đổi người là mất", "Người vào sau +20% sát thương Havoc, +25% sát thương trọng kích."),
+  hiyuki: outro("Hiyuki", "Snowlight Blessing", "", "Đồng đội +20% sát thương lên quái đang bị Glacio Chafe."),
+  cartethyia: outro("Cartethyia", "Wind's Divine Blessing", "20s", "Đồng đội +17.5% sát thương lên quái đang dính trạng thái xấu."),
+};
+const ECHO = {
+  mornye: "halo", lynae: "pact", aemeath: "trail",
+  lily: echo("Flower of Tinged Yearning", "30s", "Cả đội +10% Tấn Công, ai có Unison thêm 15%."),
+  hsin: echo("Heart of Sworn Vigil", "30s", "+15% tỷ lệ bạo kích, +22.5% sát thương Lôi."),
+  suoming: echo("Heart of Sworn Vigil", "30s", "+15% tỷ lệ bạo kích, +22.5% sát thương Lôi."),
+  "rover-electro": echo("Flash of Electric Reflection", "15s", "+10% sát thương Lôi; rời sân lúc này thì người vào sau +25% sát thương Lôi."),
+  verina: echo("Rejuvenating Glow", "30s", "Cả đội +15% Tấn Công."),
+  augusta: echo("Crown of Valor", "4s, tối đa 5 tầng", "Có khiên thì tăng Tấn Công và sát thương bạo kích."),
+  iuno: echo("Crown of Valor", "4s, tối đa 5 tầng", "Có khiên thì tăng Tấn Công và sát thương bạo kích."),
+  rebecca: echo("Reel of Spliced Memories", "30s", "Cả đội +20 Tune Break Boost."),
+  cantarella: echo("Havoc Eclipse", "15s, tối đa 4 tầng", "Tăng sát thương Havoc."),
+  qiuyuan: echo("Law of Harmony", "4s", "+30% sát thương trọng kích, cả đội tăng sát thương Echo."),
+  carlotta: echo("Frosty Resolve", "15s", "+22.5% sát thương Glacio sau khi dùng kỹ năng."),
+  calcharo: echo("Void Thunder", "15s mỗi tầng", "+15% sát thương Lôi."),
+  lingyang: echo("Freezing Frost", "15s, tối đa 3 tầng", "Tăng sát thương Glacio."),
+  cartethyia: echo("Windward Pilgrimage", "10s", "+10% tỷ lệ bạo kích, +30% sát thương Aero."),
+};
+for (const t of TEAMS) {
+  const seen = new Set();
+  t.rotation = t.rotation.map(r => {
+    const add = [];
+    if (!seen.has(r.char) && ECHO[r.char]) add.push(ECHO[r.char]);
+    seen.add(r.char);
+    if (r.actions.includes("Rời sân") && OUTRO[r.char]) add.push(OUTRO[r.char]);
+    return { ...r, marks: [...new Set([...(r.marks || []).filter(m => m !== "trail"), ...add])] };
+  });
+}
+
 CHARACTERS.push({ id: "rover-aero", name: "Rover: Aero", rarity: 5, element: "aero", weapon: "sword", role: "Hỗ trợ", icon: ASSETS.char["Rover: Aero"] });
 
 const SUMMARY = {

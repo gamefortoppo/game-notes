@@ -170,6 +170,13 @@ section > h2 { font-size: 20px; margin: 0 0 12px; letter-spacing: -.2px; }
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 20 5, 60 7, 97 4 C 99 10, 98 18, 96 25 C 70 27, 30 24, 4 27 C 1 20, 2 14, 3 9 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 .step .why { margin: 4px 0 0; color: #4a463f; }
+.mi { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 6px; background: var(--m, #3a3d45); vertical-align: middle; margin-right: 4px; flex: none; }
+.mi img { width: 22px; height: 22px; object-fit: contain; }
+.why .mi, .team-note .mi, .warn .mi { width: 18px; height: 18px; border-radius: 4px; margin-right: 3px; }
+.why .mi img, .team-note .mi img, .warn .mi img { width: 15px; height: 15px; }
+.marks { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13px; line-height: 1.4; }
+.marks li { display: flex; gap: 6px; margin-top: 6px; }
+.marks .mt { opacity: .75; }
 .warn { margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: var(--warn-bg); color: var(--warn); font-size: 14px; }
 .warn b { font-weight: 700; }
 
