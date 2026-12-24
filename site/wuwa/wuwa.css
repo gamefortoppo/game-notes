@@ -43,6 +43,8 @@ section > h2::after { content: ""; flex: 1; height: 2px; background: linear-grad
 .strip .ln, .step::before { background: #bcd6d2; }
 .video { color: var(--gold); }
 .weapon .w-ico { background: #e2eeec; }
+/* Icon kỹ năng của game là hình đen nên cần nền sáng */
+.skill .sk-ico img { background: #d8ebe7; }
 .stat .val { color: var(--gold); }
 .stat .val.bad { color: var(--bad); }
 
