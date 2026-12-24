@@ -271,7 +271,7 @@ const s = (char, actions, why, warn) => ({ char, actions: actions.split(", "), w
 
 // Icon buff / ấn: icon trạng thái xấu và Tune lấy từ wiki, còn lại dùng icon kỹ năng và bộ Echo
 const WIKI = "https://static.wikia.nocookie.net/wutheringwaves/images/";
-const role = (path, color, term) => ({ icon: `${WIKI}${path}/revision/latest`, color, term });
+const role = (path, color, term) => ({ kind: "status", icon: `${WIKI}${path}/revision/latest`, color, term });
 const skillIcon = (who, name) => ASSETS.skill[who]?.[name];
 const MARKS = {
   electro: role("2/29/Icon_Electro_Flare_%28Role%29.png", "#6b4aa0", "Electro Flare"),
@@ -280,13 +280,13 @@ const MARKS = {
   aero: role("f/ff/Icon_Aero_Erosion_%28Role%29.png", "#2f8a6a", "Aero Erosion"),
   havoc: role("3/35/Icon_Havoc_Bane_%28Role%29.png", "#8a3a58", "Havoc Bane"),
   spectro: role("5/5f/Icon_Spectro_Frazzle_%28Role%29.png", "#8f7a2a", "Spectro Frazzle"),
-  rupture: { ...role("3/3a/Icon_Tune_Rupture_Response.png", "", "Tune Rupture"), name: "Tune Rupture - Shifting", time: "trên quái", desc: "Thấy dấu này rồi thì Tune Break mới có người đáp lại." },
-  strain: role("f/f5/Icon_Tune_Strain_Response.png", "", "Tune Strain"),
-  mornyeOutro: { icon: skillIcon("Mornye", "Recursion"), name: "Outro của Mornye", time: "30s", desc: "Cả đội +25% sát thương." },
-  halo: { icon: ASSETS.set["Halo of Starry Radiance"], name: "Halo of Starry Radiance", time: "4s, hồi máu là làm mới", desc: "Cả đội tăng Tấn Công." },
-  lynaeOutro: { icon: skillIcon("Lynae", "Let's Hit the Road!"), name: "Outro của Lynae", time: "14s, đổi người là mất", desc: "Người vào sau +15% sát thương, +25% sát thương nộ." },
-  pact: { icon: ASSETS.set["Pact of Neonlight Leap"], name: "Pact of Neonlight Leap", time: "15s, đổi người là mất", desc: "Người vào sau tăng Tấn Công." },
-  trail: { icon: ASSETS.set["Trailblazing Star"], name: "Trailblazing Star", time: "8s", desc: "Aemeath +20% tỷ lệ bạo kích, +20% ST Fusion. Sắp bấm Finale thì buff này phải đang sáng." },
+  rupture: { ...role("3/3a/Icon_Tune_Rupture_Response.png", "#3d4a5c", "Tune Rupture"), name: "Tune Rupture - Shifting", kind: "status", time: "trên quái", desc: "Thấy dấu này rồi thì Tune Break mới có người đáp lại." },
+  strain: role("f/f5/Icon_Tune_Strain_Response.png", "#3d4a5c", "Tune Strain"),
+  mornyeOutro: { kind: "skill", icon: skillIcon("Mornye", "Recursion"), name: "Outro của Mornye", time: "30s", desc: "Cả đội +25% sát thương." },
+  halo: { kind: "set", icon: ASSETS.set["Halo of Starry Radiance"], name: "Halo of Starry Radiance", time: "4s, hồi máu là làm mới", desc: "Cả đội tăng Tấn Công." },
+  lynaeOutro: { kind: "skill", icon: skillIcon("Lynae", "Let's Hit the Road!"), name: "Outro của Lynae", time: "14s, đổi người là mất", desc: "Người vào sau +15% sát thương, +25% sát thương nộ." },
+  pact: { kind: "set", icon: ASSETS.set["Pact of Neonlight Leap"], name: "Pact of Neonlight Leap", time: "15s, đổi người là mất", desc: "Người vào sau tăng Tấn Công." },
+  trail: { kind: "set", icon: ASSETS.set["Trailblazing Star"], name: "Trailblazing Star", time: "8s", desc: "Aemeath +20% tỷ lệ bạo kích, +20% ST Fusion. Sắp bấm Finale thì buff này phải đang sáng." },
 };
 
 
@@ -468,8 +468,8 @@ const TEAMS = [
 //  Trang tự tạo (guides.js) – phần chữ tiếng Việt viết ở đây
 // =============================================================
 // Buff của từng người: outro hiện ở bước rời sân, bộ Echo hiện ở lượt đầu của người đó trong đội
-const outro = (who, skill, time, desc) => ({ icon: skillIcon(who, skill), name: `Outro của ${who.replace(": Electro", "")}`, time, desc });
-const echo = (set, time, desc) => ({ icon: ASSETS.set[set], name: set, time, desc });
+const outro = (who, skill, time, desc) => ({ kind: "skill", icon: skillIcon(who, skill), name: `Outro của ${who.replace(": Electro", "")}`, time, desc });
+const echo = (set, time, desc) => ({ kind: "set", icon: ASSETS.set[set], name: set, time, desc });
 const OUTRO = {
   mornye: "mornyeOutro", lynae: "lynaeOutro",
   verina: outro("Verina", "Blossom", "30s", "Cả đội +15% sát thương, người vào sau được hồi máu 6s."),

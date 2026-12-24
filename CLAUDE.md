@@ -19,7 +19,7 @@ Mitya (ra 04/11/2026): wiki vi chưa có trang kỹ năng; vũ khí Starsealed E
 Bản 7.3: Epochal Advent, Jade Vista, Torrents of Spring, Blazing Lionfang chưa có tên vi, cập nhật sau.
 
 ## Wuthering Waves (`site/wuwa/`)
-Trang riêng tại `…/game-notes/wuwa/`, dùng chung `site/app.js` + `site/style.css`, đè màu bằng `wuwa.css` (nền tối, vàng đồng).
+Trang riêng tại `…/game-notes/wuwa/`, dùng chung `site/app.js` + `site/style.css`, đè màu bằng `wuwa.css` (nền sáng, màu Lahai-Roi: xanh ngọc, trắng, cam; không dùng nền tối).
 - Nội dung sửa ở `site/wuwa/data.js`. Đội 3 người. Game không có tiếng Việt nên tên kỹ năng, vũ khí, Echo giữ tiếng Anh.
 - Thao tác gọi bằng chữ (Dung chơi PlayStation, không dùng ký hiệu phím): Đánh, Giữ đánh, Kỹ năng, Nộ, Echo, Vào sân, Rời sân, Nhảy, Né.
 - Mục "Của mình" (`my.js`): so chỉ số đang có với mốc đề nghị; số người xem tự nhập chỉ lưu localStorage. Riêng `mun.json` là chỉ số của Dung, Dung đồng ý để công khai (nút "Nạp chỉ số của Mun"); không ghi chỉ số của người khác vào repo.

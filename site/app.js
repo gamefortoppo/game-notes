@@ -47,7 +47,7 @@
 
   // Icon buff / ấn như trong game (MARKS), để nhận ra lúc đang đánh
   const MARK = typeof MARKS === "object" && MARKS ? MARKS : {};
-  const markIcon = m => `<span class="mi"${m.color ? ` style="--m:${m.color}"` : ""}><img src="${esc(m.icon)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`;
+  const markIcon = m => `<span class="mi ${m.kind || ""}"${m.color ? ` style="--m:${m.color}"` : ""}><img src="${esc(m.icon)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`;
   function termIcon(term) {
     const m = Object.values(MARK).find(x => x.term === term);
     return m ? markIcon(m) : "";
