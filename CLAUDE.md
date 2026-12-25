@@ -9,8 +9,10 @@ quy trình đối chiếu wiki, mẫu dữ liệu, lệnh tra fandom, kiểm tra
 
 ## Đã có
 Hướng dẫn đầy đủ: Mavuika, Sandrone, Alyosha, Diona, Sucrose, Mitya, Odette, Mizuki,
-Anastasya, Danica.
-Nhân vật phụ (mới có mốc chỉ số): Xilonen, Bennett, Citlali, Nhà Lữ Hành (Băng).
+Anastasya, Danica, Xilonen, Citlali, Furina, Nahida, Kazuha, Zhongli, Neuvillette, Raiden, Arlecchino,
+Hu Tao, Vodyanitsa, Columbina (rotation đội của nhóm này theo KQM / Prydwen;
+đội Raiden đổi Kuki Shinobu trong mẫu KQM sang Raiden).
+Nhân vật phụ (mới có mốc chỉ số): Bennett, Nhà Lữ Hành (Băng), Yelan, Xingqiu, Ineffa, Flins.
 Đội (TEAMS): Tan Chảy · Mavuika, Tinh-Siêu Dẫn · Sandrone / Mitya / Odette, Tinh-Khuếch Tán · Mizuki, Tinh-Siêu Dẫn · Anastasya (2 đội),
 và đội Sandrone / Mitya có Anastasya chơi hỗ trợ.
 Dung không có Yae Miko, đừng xếp vào đội.

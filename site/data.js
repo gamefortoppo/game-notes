@@ -811,30 +811,905 @@ const CHARACTERS = [
     notes: [],
   },
 
+  {
+    id: "xilonen",
+    name: "Xilonen",
+    title: "Hỗ trợ Nham của Natlan",
+    rarity: 5,
+    element: "geo",
+    weapon: "sword",
+    role: "Support",
+    region: "Natlan",
+    icon: IMG + "a/ab/Xilonen_Icon.png/revision/latest",
+
+    summary:
+      "Hỗ trợ giảm kháng nguyên tố và hồi máu. E chuyển sang giày trượt, đánh thường vài cái để kích hoạt Máy Lấy Mẫu, làm quái giảm kháng theo nguyên tố của đồng đội. Sát thương và hồi máu đều tính theo Phòng Ngự.",
+
+    skills: [
+      {
+        key: "BA",
+        name: "Tiếng Hống Ehecatl",
+        icon: IMG + "7/79/Sword_Geo.png/revision/latest",
+        desc: "Đánh kiếm tối đa 3 lần. Khi đang đi giày trượt thì đá 4 lần liên tiếp, gây ST Nham theo Phòng Ngự và không dùng được Trọng Kích.",
+      },
+      {
+        key: "E",
+        name: "Yohual Cào Xé",
+        icon: IMG + "a/a1/Talent_Yohual%27s_Scratch.png/revision/latest",
+        desc: "Lao tới bằng giày trượt, gây ST Nham và vào trạng thái Dạ Hồn Chúc Phúc.\nCó 3 Máy Lấy Mẫu: mỗi đồng đội hệ Hỏa, Thủy, Băng hoặc Lôi sẽ đổi một máy sang nguyên tố đó. Máy kích hoạt thì giảm kháng tương ứng của quái gần đó.",
+      },
+      {
+        key: "Q",
+        name: "Âm Điệu Ocelotlicue!",
+        icon: IMG + "1/16/Talent_Ocelotlicue_Point%21.png/revision/latest",
+        desc: "Gây ST Nham diện rộng. Có từ 2 máy đã đổi nguyên tố thì hồi máu liên tục cho người đứng sân, ít hơn 2 thì đánh thêm 2 nhịp sát thương.",
+      },
+    ],
+
+    build: {
+      stats: [
+        { label: "Phòng Ngự", target: "3.200",
+          note: "Đạt khoảng 3.200 là đủ tối đa hiệu ứng vũ khí riêng. Hồi máu và sát thương cũng tính theo Phòng Ngự." },
+        { label: "Hiệu quả nạp", target: "~100–180%",
+          note: "Cầm Tây Phong Kiếm hoặc không cần Q thì gần như không phải lo. Đội chỉ có một Nham và muốn bật Q mỗi vòng thì cần cao hơn." },
+      ],
+      artifacts: [
+        { set: "Bức Tranh Dũng Sĩ Thành Tro Tàn", pieces: 4,
+          icon: IMG + "9/91/Item_Beast_Tamer%27s_Talisman.png/revision/latest",
+          note: "2 món: hồi năng lượng khi có Dạ Hồn Bùng Nổ.\n4 món: kích hoạt phản ứng liên quan nguyên tố của mình thì cả đội được tăng sát thương nguyên tố đó." },
+        { set: "Phiến Đá Lâu Đời", pieces: 4,
+          icon: IMG + "9/9f/Item_Flower_of_Creviced_Cliff.png/revision/latest",
+          note: "Dùng khi đã có người khác trong đội mang bộ Bức Tranh Dũng Sĩ Thành Tro Tàn." },
+      ],
+      mainStats: [
+        { slot: "Đồng hồ", stat: "% Phòng Ngự", note: "Đổi sang Hiệu Quả Nạp nếu thiếu năng lượng." },
+        { slot: "Ly", stat: "% Phòng Ngự" },
+        { slot: "Nón", stat: "% Phòng Ngự", note: "Cầm Tây Phong Kiếm thì dùng Tỷ Lệ Bạo Kích." },
+      ],
+      weapons: [
+        { tier: "Trấn", name: "Khúc Ca Núi Đá",
+          icon: IMG + "b/b4/Weapon_Peak_Patrol_Song.png/revision/latest",
+          note: "Vũ khí riêng, tăng sát thương nguyên tố cho cả đội." },
+        { tier: "4★", name: "Tây Phong Kiếm",
+          icon: IMG + "9/90/Weapon_Favonius_Sword.png/revision/latest",
+          note: "Lo năng lượng cho cả đội, cần một ít Tỷ Lệ Bạo Kích." },
+        { tier: "5★ thay thế", name: "Lời Thề Tự Do Cổ Xưa",
+          icon: IMG + "3/39/Weapon_Freedom-Sworn.png/revision/latest",
+          note: "Hợp với đội cần tăng Tấn Công Thường, Trọng Kích và Tấn Công Khi Đáp." },
+      ],
+    },
+
+    notes: [],
+  },
+
+  {
+    id: "citlali",
+    name: "Citlali",
+    title: "Hỗ trợ Băng của Natlan",
+    rarity: 5,
+    element: "cryo",
+    weapon: "catalyst",
+    role: "Support",
+    region: "Natlan",
+    icon: IMG + "d/dd/Citlali_Icon.png/revision/latest",
+
+    summary:
+      "Hỗ trợ Băng cho đội Tan Chảy hoặc Đóng Băng: tạo khiên, gắn Băng từ ngoài sân và giảm kháng Hỏa, Thủy của quái. Khiên và phần lớn sức mạnh tính theo Tinh Thông Nguyên Tố.",
+
+    skills: [
+      {
+        key: "BA",
+        name: "Hồn Đêm Bắt Ảnh",
+        icon: IMG + "0/03/Catalyst_Cryo.png/revision/latest",
+        desc: "Tấn Công Thường tối đa 3 lần, gây ST Băng.",
+      },
+      {
+        key: "E",
+        name: "Sương Trú Hắc Tinh",
+        icon: IMG + "7/76/Talent_Dawnfrost_Darkstar.png/revision/latest",
+        desc: "Tạo Khiên Opal theo Tinh Thông và gọi Itzpapa đi theo. Khi đủ 50 điểm Dạ Hồn, Itzpapa liên tục gây Bão Sương Giá, gắn Băng từ ngoài sân.",
+      },
+      {
+        key: "Q",
+        name: "Sắc Lệnh Lộng Lẫy",
+        icon: IMG + "f/f1/Talent_Edict_of_Entwined_Splendor.png/revision/latest",
+        desc: "Gây ST Băng diện rộng, để lại Xương Linh Hồn nổ sau một lúc và hồi điểm Dạ Hồn cho Citlali.",
+      },
+    ],
+
+    build: {
+      stats: [
+        { label: "Tinh Thông Nguyên Tố", target: "Càng cao càng tốt",
+          note: "Độ dày khiên và sát thương cộng thêm của Citlali đều tính theo Tinh Thông." },
+        { label: "Hiệu quả nạp", target: "~125–185%",
+          note: "Một mình là Băng thì cần khoảng 170%, đội có Neuvillette thì thấp hơn." },
+      ],
+      artifacts: [
+        { set: "Bức Tranh Dũng Sĩ Thành Tro Tàn", pieces: 4,
+          icon: IMG + "9/91/Item_Beast_Tamer%27s_Talisman.png/revision/latest",
+          note: "4 món: kích hoạt phản ứng thì cả đội được tăng sát thương nguyên tố liên quan." },
+        { set: "Thiên Nham Vững Chắc", pieces: 4,
+          icon: IMG + "5/51/Item_Flower_of_Accolades.png/revision/latest",
+          note: "Dùng khi đã có người khác mang bộ Bức Tranh Dũng Sĩ Thành Tro Tàn." },
+      ],
+      mainStats: [
+        { slot: "Đồng hồ", stat: "Tinh Thông Nguyên Tố", note: "Đổi sang Hiệu Quả Nạp nếu thiếu năng lượng." },
+        { slot: "Ly", stat: "Tinh Thông Nguyên Tố" },
+        { slot: "Nón", stat: "Tinh Thông Nguyên Tố" },
+      ],
+      weapons: [
+        { tier: "Trấn", name: "Ánh Nhìn Tư Tế",
+          icon: IMG + "a/a4/Weapon_Starcaller%27s_Watch.png/revision/latest",
+          note: "Vũ khí riêng, nhiều Tinh Thông và tăng sát thương cho người đứng sân." },
+        { tier: "4★", name: "Câu Chuyện Diệt Rồng",
+          icon: IMG + "1/19/Weapon_Thrilling_Tales_of_Dragon_Slayers.png/revision/latest",
+          note: "Vũ khí 3★ rất đáng dùng: tăng Tấn Công cho người ra sân ngay sau Citlali." },
+        { tier: "4★", name: "Sao Đêm Rong Ruổi",
+          icon: IMG + "4/44/Weapon_Wandering_Evenstar.png/revision/latest",
+          note: "Tăng Tấn Công cho cả đội theo Tinh Thông của Citlali." },
+        { tier: "4★", name: "Tây Phong Mật Điển",
+          icon: IMG + "3/36/Weapon_Favonius_Codex.png/revision/latest",
+          note: "Chọn khi cả đội thiếu năng lượng." },
+      ],
+    },
+
+    notes: [],
+  },
+
+  {
+    id: "furina",
+    name: "Furina",
+    title: "Thủy Thần của Fontaine",
+    rarity: 5,
+    element: "hydro",
+    weapon: "sword",
+    role: "Sub-DPS / Buff",
+    region: "Fontaine",
+    icon: IMG + "e/e6/Furina_Icon.png/revision/latest",
+
+    summary:
+      "Đánh từ ngoài sân và buff sát thương cho cả đội. E gọi ba Thành Viên Salon tự tấn công, Q tạo Điểm Náo Nhiệt từ việc máu đồng đội tăng giảm. Nên đi cùng người hồi máu cả đội.",
+
+    skills: [
+      {
+        key: "BA",
+        name: "Lời Mời Độc Diễn",
+        icon: IMG + "e/ea/Sword_Hydro.png/revision/latest",
+        desc: "Đánh tối đa 4 lần. Trọng Kích đổi qua lại giữa hai dạng Ousia và Pneuma.",
+      },
+      {
+        key: "E",
+        name: "Salon Cô Độc",
+        icon: IMG + "6/6f/Talent_Salon_Solitaire.png/revision/latest",
+        desc: "Dạng Ousia: gọi 3 Thành Viên Salon đánh ST Thủy theo HP, đổi lại chúng rút máu đồng đội. Dạng Pneuma: gọi Ca Sĩ Nước Nguồn để hồi máu.",
+      },
+      {
+        key: "Q",
+        name: "Chúng Dân Reo Hò",
+        icon: IMG + "6/66/Talent_Let_the_People_Rejoice.png/revision/latest",
+        desc: "Gây ST Thủy diện rộng. Trong thời gian kéo dài, máu của đồng đội tăng hay giảm đều nạp Điểm Náo Nhiệt, tăng sát thương và lượng trị liệu nhận được cho cả đội.",
+      },
+    ],
+
+    build: {
+      stats: [
+        { label: "Giới hạn HP", target: "Càng cao càng tốt",
+          note: "Sát thương của Thành Viên Salon tính theo HP." },
+        { label: "Bạo kích", target: "Cân bằng",
+          note: "Ưu tiên sau Hiệu quả nạp." },
+        { label: "Hiệu quả nạp", target: "~130–210%",
+          note: "Một mình là Thủy cần khoảng 200%, đội Neuvillette chỉ cần 130–150%." },
+      ],
+      artifacts: [
+        { set: "Đoàn Kịch Hoàng Kim", pieces: 4,
+          icon: IMG + "4/4d/Item_Golden_Song%27s_Variation.png/revision/latest",
+          note: "4 món: tăng mạnh sát thương E, nhất là khi đứng ngoài sân." },
+        { set: "Thiên Nham Vững Chắc", pieces: 4,
+          icon: IMG + "5/51/Item_Flower_of_Accolades.png/revision/latest",
+          note: "Dùng khi muốn thiên về hỗ trợ, tăng Tấn Công cho đội." },
+      ],
+      mainStats: [
+        { slot: "Đồng hồ", stat: "% HP", note: "Đổi sang Hiệu Quả Nạp nếu thiếu năng lượng." },
+        { slot: "Ly", stat: "% HP", note: "Tăng ST Thủy cũng dùng được." },
+        { slot: "Nón", stat: "Tỷ lệ / ST Bạo Kích" },
+      ],
+      weapons: [
+        { tier: "Trấn", name: "Sắc Nước Lộng Lẫy",
+          icon: IMG + "4/4f/Weapon_Splendor_of_Tranquil_Waters.png/revision/latest",
+          note: "Vũ khí riêng, mạnh nhất cho sát thương của Furina." },
+        { tier: "5★ thay thế", name: "Bàn Nham Kết Lục",
+          icon: IMG + "2/2a/Weapon_Primordial_Jade_Cutter.png/revision/latest",
+          note: "Nhiều Tỷ Lệ Bạo Kích và HP." },
+        { tier: "5★ thay thế", name: "Chìa Khóa Khaj-Nisut",
+          icon: IMG + "5/52/Weapon_Key_of_Khaj-Nisut.png/revision/latest",
+          note: "Nhiều HP, còn tăng Tinh Thông cho cả đội." },
+        { tier: "4★", name: "Tây Phong Kiếm",
+          icon: IMG + "9/90/Weapon_Favonius_Sword.png/revision/latest",
+          note: "Chọn khi thiếu năng lượng." },
+        { tier: "4★", name: "Ống Đồng Fleuve Cendre",
+          icon: IMG + "7/7e/Weapon_Fleuve_Cendre_Ferryman.png/revision/latest",
+          note: "Vũ khí câu cá, có sẵn Hiệu Quả Nạp." },
+      ],
+    },
+
+    notes: [],
+  },
+
+  {
+    id: "nahida",
+    name: "Nahida",
+    title: "Thảo Thần của Sumeru",
+    rarity: 5,
+    element: "dendro",
+    weapon: "catalyst",
+    role: "Sub-DPS / Gắn Thảo",
+    region: "Sumeru",
+    icon: IMG + "f/f9/Nahida_Icon.png/revision/latest",
+
+    summary:
+      "Gắn Thảo từ ngoài sân cho các đội Sum Suê, Nở Rộ, Sinh Trưởng. E gắn Hạt Giống Skandha, sau đó mỗi phản ứng lên quái có dấu sẽ tự kích thêm sát thương.",
+
+    skills: [
+      {
+        key: "BA",
+        name: "Akara",
+        icon: IMG + "c/c4/Catalyst_Dendro.png/revision/latest",
+        desc: "Tấn Công Thường tối đa 4 lần, gây ST Thảo.",
+      },
+      {
+        key: "E",
+        name: "Lắng Nghe Thế Gian",
+        icon: IMG + "7/72/Talent_All_Schemes_to_Know.png/revision/latest",
+        desc: "Nhấn để gắn Hạt Giống Skandha cho quái quanh mình. Giữ để ngắm chọn tối đa 8 quái. Quái có dấu được liên kết với nhau và chịu thêm đòn khi bị phản ứng.",
+      },
+      {
+        key: "Q",
+        name: "Ảo Ảnh Tâm Can",
+        icon: IMG + "e/e9/Talent_Illusory_Heart.png/revision/latest",
+        desc: "Tạo lĩnh vực, hiệu quả thay đổi theo số đồng đội hệ Hỏa, Lôi và Thủy trong đội.",
+      },
+    ],
+
+    build: {
+      stats: [
+        { label: "Tinh Thông Nguyên Tố", target: "800–1.000",
+          note: "Đạt 1.000 là tối đa nội tại cộng Tỷ Lệ Bạo Kích và sát thương E, không bắt buộc." },
+        { label: "Hiệu quả nạp", target: "~100–140%",
+          note: "Đội có Thảo hoặc Lôi thứ hai thì cần ít hơn." },
+      ],
+      artifacts: [
+        { set: "Ký Ức Rừng Sâu", pieces: 4,
+          icon: IMG + "a/ab/Item_Labyrinth_Wayfarer.png/revision/latest",
+          note: "4 món: giảm kháng Thảo của quái. Cả đội chỉ cần một người mang." },
+        { set: "Giấc Mộng Hoàng Kim", pieces: 4,
+          icon: IMG + "0/0c/Item_Dreaming_Steelbloom.png/revision/latest",
+          note: "Dùng khi đã có người khác mang Ký Ức Rừng Sâu." },
+      ],
+      mainStats: [
+        { slot: "Đồng hồ", stat: "Tinh Thông Nguyên Tố" },
+        { slot: "Ly", stat: "Tinh Thông Nguyên Tố", note: "Hoặc Tăng ST Thảo." },
+        { slot: "Nón", stat: "Tinh Thông Nguyên Tố", note: "Hoặc Tỷ lệ / ST Bạo Kích." },
+      ],
+      weapons: [
+        { tier: "Trấn", name: "Cõi Mộng Ngàn Đêm",
+          icon: IMG + "4/4c/Weapon_A_Thousand_Floating_Dreams.png/revision/latest",
+          note: "Vũ khí riêng, nhiều Tinh Thông." },
+        { tier: "4★", name: "Mảnh Chương Tế Lễ",
+          icon: IMG + "6/6c/Weapon_Sacrificial_Fragments.png/revision/latest",
+          note: "Nhiều Tinh Thông, thỉnh thoảng được dùng lại E." },
+        { tier: "4★", name: "Tóm Tắt Ma Pháp",
+          icon: IMG + "3/39/Weapon_Magic_Guide.png/revision/latest",
+          note: "Vũ khí 3★ dễ kiếm, chỉ cần Tinh Thông." },
+        { tier: "4★", name: "Hải Đồ Vạn Quốc",
+          icon: IMG + "4/4d/Weapon_Mappa_Mare.png/revision/latest",
+          note: "Vũ khí rèn, tăng Tinh Thông." },
+      ],
+    },
+
+    notes: [],
+  },
+
+  {
+    id: "kazuha",
+    name: "Kaedehara Kazuha",
+    title: "Lãng khách Inazuma",
+    rarity: 5,
+    element: "anemo",
+    weapon: "sword",
+    role: "Support",
+    region: "Inazuma",
+    icon: IMG + "e/e3/Kaedehara_Kazuha_Icon.png/revision/latest",
+
+    summary:
+      "Hỗ trợ Phong: gom quái, giảm kháng và tăng sát thương nguyên tố cho đội theo Tinh Thông. E bay lên rồi đáp xuống là thao tác chính.",
+
+    skills: [
+      {
+        key: "BA",
+        name: "Kiếm Thuật Garyuu",
+        icon: IMG + "0/04/Sword_Anemo.png/revision/latest",
+        desc: "Đánh tối đa 5 lần. Sau E, Tấn Công Khi Đáp thành đòn Xua Tan Mây Mù gây ST Phong và hút quái.",
+      },
+      {
+        key: "E",
+        name: "Chihayaburu",
+        icon: IMG + "2/22/Talent_Chihayaburu.png/revision/latest",
+        desc: "Kéo quái lại rồi bay lên. Giữ để gây nhiều sát thương hơn trên vùng rộng hơn.",
+      },
+      {
+        key: "Q",
+        name: "Kazuha Nhất Đao Trảm",
+        icon: IMG + "0/06/Talent_Kazuha_Slash.png/revision/latest",
+        desc: "Chém một đường gió và để lại vùng Một Khắc Gió Thu gây ST Phong, hấp thụ nguyên tố chạm phải.",
+      },
+    ],
+
+    build: {
+      stats: [
+        { label: "Tinh Thông Nguyên Tố", target: "800+",
+          note: "Càng nhiều Tinh Thông thì buff sát thương nguyên tố cho đội càng lớn." },
+        { label: "Hiệu quả nạp", target: "~120–220%",
+          note: "Nhiều đội không cần bật Q. Nếu muốn Q mỗi vòng và chỉ có một Phong thì cần cao." },
+      ],
+      artifacts: [
+        { set: "Bóng Hình Màu Xanh", pieces: 4,
+          icon: IMG + "9/90/Item_In_Remembrance_of_Viridescent_Fields.png/revision/latest",
+          note: "2 món: +15% ST Phong.\n4 món: Khuếch Tán giảm 40% kháng nguyên tố đó của quái trong 10s." },
+      ],
+      mainStats: [
+        { slot: "Đồng hồ", stat: "Tinh Thông Nguyên Tố", note: "Đổi sang Hiệu Quả Nạp nếu thiếu năng lượng." },
+        { slot: "Ly", stat: "Tinh Thông Nguyên Tố" },
+        { slot: "Nón", stat: "Tinh Thông Nguyên Tố" },
+      ],
+      weapons: [
+        { tier: "Trấn", name: "Lời Thề Tự Do Cổ Xưa",
+          icon: IMG + "3/39/Weapon_Freedom-Sworn.png/revision/latest",
+          note: "Mạnh nhất khi đồng đội hưởng được buff của nó." },
+        { tier: "4★", name: "Ánh Trăng Xiphos",
+          icon: IMG + "8/8a/Weapon_Xiphos%27_Moonlight.png/revision/latest",
+          note: "Nhiều Tinh Thông, càng tinh luyện càng tốt." },
+        { tier: "4★", name: "Tây Phong Kiếm",
+          icon: IMG + "9/90/Weapon_Favonius_Sword.png/revision/latest",
+          note: "Lo năng lượng cho cả đội." },
+        { tier: "4★", name: "Thiết Phong Kích",
+          icon: IMG + "3/35/Weapon_Iron_Sting.png/revision/latest",
+          note: "Vũ khí rèn, tăng Tinh Thông." },
+      ],
+    },
+
+    notes: [],
+  },
+
+  {
+    id: "zhongli",
+    name: "Zhongli",
+    title: "Nham Thần của Liyue",
+    rarity: 5,
+    element: "geo",
+    weapon: "polearm",
+    role: "Khiên",
+    region: "Liyue",
+    icon: IMG + "a/a6/Zhongli_Icon.png/revision/latest",
+
+    summary:
+      "Khiên dày nhất nhì game. Giữ E là có khiên và giảm kháng của quái, đứng ngoài sân vẫn giữ được. Lối khiên thường không cần dùng Q.",
+
+    skills: [
+      {
+        key: "BA",
+        name: "Mưa Đá",
+        icon: IMG + "9/99/Polearm_Geo.png/revision/latest",
+        desc: "Đánh tối đa 6 lần. Trọng Kích lao tới và hất thương đá.",
+      },
+      {
+        key: "E",
+        name: "Tâm Trái Đất",
+        icon: IMG + "9/93/Talent_Dominus_Lapidis.png/revision/latest",
+        desc: "Nhấn để dựng Vách Đá. Giữ để tạo Khiên Ngọc theo giới hạn HP và gây ST Nham diện rộng.",
+      },
+      {
+        key: "Q",
+        name: "Thiên Tinh",
+        icon: IMG + "7/76/Talent_Planet_Befall.png/revision/latest",
+        desc: "Gọi thiên thạch gây ST Nham lớn và làm quái Hóa Thạch.",
+      },
+    ],
+
+    build: {
+      stats: [
+        { label: "Giới hạn HP", target: "Càng cao càng tốt",
+          note: "Độ dày khiên tính theo HP." },
+      ],
+      artifacts: [
+        { set: "Thiên Nham Vững Chắc", pieces: 4,
+          icon: IMG + "5/51/Item_Flower_of_Accolades.png/revision/latest",
+          note: "2 món: +20% HP.\n4 món: E trúng quái thì cả đội +20% Tấn Công và khiên dày hơn 30%." },
+        { set: "Phiến Đá Lâu Đời", pieces: 4,
+          icon: IMG + "9/9f/Item_Flower_of_Creviced_Cliff.png/revision/latest",
+          note: "Cần tự nhặt mảnh Kết Tinh để kích hoạt." },
+      ],
+      mainStats: [
+        { slot: "Đồng hồ", stat: "% HP" },
+        { slot: "Ly", stat: "% HP" },
+        { slot: "Nón", stat: "% HP", note: "Cầm Thương Tây Phong thì dùng Tỷ Lệ Bạo Kích." },
+      ],
+      weapons: [
+        { tier: "4★", name: "Thương Tây Phong",
+          icon: IMG + "5/57/Weapon_Favonius_Lance.png/revision/latest",
+          note: "Lo năng lượng cho đội, nhớ đánh thường vài cái để kích hoạt." },
+        { tier: "4★", name: "Hắc Anh Thương",
+          icon: IMG + "4/43/Weapon_Black_Tassel.png/revision/latest",
+          note: "Vũ khí 3★, cho khiên dày nhất." },
+      ],
+    },
+
+    notes: [],
+  },
+
+  {
+    id: "neuvillette",
+    name: "Neuvillette",
+    title: "Thẩm phán tối cao của Fontaine",
+    rarity: 5,
+    element: "hydro",
+    weapon: "catalyst",
+    role: "Main DPS",
+    region: "Fontaine",
+    icon: IMG + "2/21/Neuvillette_Icon.png/revision/latest",
+
+    summary:
+      "Chủ lực Thủy, sát thương tính theo HP. Dùng E và Q để tạo Nguồn Nước Trong, hút vào rồi giữ trọng kích phun tia nước quét quái.",
+
+    skills: [
+      {
+        key: "BA",
+        name: "Tĩnh Lặng Như Nước",
+        icon: IMG + "7/77/Catalyst_Hydro.png/revision/latest",
+        desc: "Đánh tối đa 3 lần. Giữ trọng kích để tụ lực rồi phun tia Đánh Giá Hợp Pháp; hút Nguồn Nước Trong thì tụ nhanh hơn.",
+      },
+      {
+        key: "E",
+        name: "Hoàn Trả Nước Mắt",
+        icon: IMG + "0/0e/Talent_O_Tears%2C_I_Shall_Repay.png/revision/latest",
+        desc: "Gây ST Thủy phía trước theo HP và tạo 3 Nguồn Nước Trong.",
+      },
+      {
+        key: "Q",
+        name: "Về Với Thủy Triều",
+        icon: IMG + "f/f4/Talent_O_Tides%2C_I_Have_Returned.png/revision/latest",
+        desc: "Gây ST Thủy diện rộng, sau đó giáng 2 thác nước và tạo 6 Nguồn Nước Trong.",
+      },
+    ],
+
+    build: {
+      stats: [
+        { label: "Giới hạn HP", target: "Càng cao càng tốt",
+          note: "Mọi sát thương của Neuvillette tính theo HP." },
+        { label: "Bạo kích", target: "Cân bằng",
+          note: "Bộ Thợ Săn Marechaussee đã cho sẵn nhiều Tỷ Lệ Bạo Kích." },
+        { label: "Hiệu quả nạp", target: "100–135%",
+          note: "Đội có Furina và cầm vũ khí riêng thì gần như không cần thêm." },
+      ],
+      artifacts: [
+        { set: "Thợ Săn Marechaussee", pieces: 4,
+          icon: IMG + "8/8d/Item_Hunter%27s_Brooch.png/revision/latest",
+          note: "2 món: +15% ST Tấn Công Thường và Trọng Kích.\n4 món: HP thay đổi thì tăng Tỷ Lệ Bạo Kích, cộng dồn 3 tầng." },
+        { set: "Trái Tim Trầm Luân", pieces: 4,
+          icon: IMG + "4/40/Item_Gilded_Corsage.png/revision/latest",
+          note: "Dùng tạm trong lúc farm Thợ Săn Marechaussee." },
+      ],
+      mainStats: [
+        { slot: "Đồng hồ", stat: "% HP" },
+        { slot: "Ly", stat: "Tăng ST Thủy", note: "Hoặc % HP." },
+        { slot: "Nón", stat: "Tỷ lệ / ST Bạo Kích" },
+      ],
+      weapons: [
+        { tier: "Trấn", name: "Nghi Thức Dòng Chảy Vĩnh Hằng",
+          icon: IMG + "9/91/Weapon_Tome_of_the_Eternal_Flow.png/revision/latest",
+          note: "Vũ khí riêng, hơn hẳn các lựa chọn khác." },
+        { tier: "4★", name: "Ngọc Bích Hiến Tế",
+          icon: IMG + "8/86/Weapon_Sacrificial_Jade.png/revision/latest",
+          note: "Vũ khí Sổ Hành Trình, mạnh nhì." },
+        { tier: "4★", name: "Mẫu Kim Phách",
+          icon: IMG + "2/2a/Weapon_Prototype_Amber.png/revision/latest",
+          note: "Vũ khí rèn, có HP và hồi năng lượng." },
+      ],
+    },
+
+    notes: [],
+  },
+
+  {
+    id: "raiden",
+    name: "Raiden Shogun",
+    title: "Lôi Thần của Inazuma",
+    rarity: 5,
+    element: "electro",
+    weapon: "polearm",
+    role: "Main DPS / Nạp năng lượng",
+    region: "Inazuma",
+    icon: IMG + "2/24/Raiden_Shogun_Icon.png/revision/latest",
+
+    summary:
+      "E gắn Con Mắt Lôi Phạt cho cả đội đánh cùng từ ngoài sân. Q chuyển sang kiếm Lôi đánh chính, đồng thời hồi năng lượng cho đồng đội.",
+
+    skills: [
+      {
+        key: "BA",
+        name: "Cội Nguồn",
+        icon: IMG + "8/8f/Talent_Origin.png/revision/latest",
+        desc: "Đánh thương tối đa 5 lần.",
+      },
+      {
+        key: "E",
+        name: "Thần Biến - Ánh Chớp Tà Ác",
+        icon: IMG + "3/3c/Talent_Transcendence_Baleful_Omen.png/revision/latest",
+        desc: "Cả đội nhận Con Mắt Lôi Phạt: gây sát thương là được đánh kèm ST Lôi, và Q được tăng sát thương theo mức năng lượng.",
+      },
+      {
+        key: "Q",
+        name: "Bí Kỹ - Mộng Tưởng Chân Thuyết",
+        icon: IMG + "e/e0/Talent_Secret_Art_Musou_Shinsetsu.png/revision/latest",
+        desc: "Chém một đao lớn rồi vào trạng thái Mộng Tưởng Nhất Tâm, đòn đánh thành ST Lôi. Đồng đội bật Q trước đó thì Raiden tích Ý Lực, chém càng mạnh.",
+      },
+    ],
+
+    build: {
+      stats: [
+        { label: "Hiệu quả nạp", target: "~250%",
+          note: "Bộ Dấu Ấn Ngăn Cách và vũ khí riêng đều đổi Hiệu Quả Nạp thành sát thương. Đội Bung Tỏa thì không cần, ưu tiên Tinh Thông." },
+        { label: "Bạo kích", target: "Cân bằng",
+          note: "Dùng cho lối đánh Q." },
+      ],
+      artifacts: [
+        { set: "Dấu Ấn Ngăn Cách", pieces: 4,
+          icon: IMG + "5/53/Item_Magnificent_Tsuba.png/revision/latest",
+          note: "2 món: +20% Hiệu Quả Nạp.\n4 món: tăng ST Q bằng 25% Hiệu Quả Nạp." },
+        { set: "Giấc Mộng Hoàng Kim", pieces: 4,
+          icon: IMG + "0/0c/Item_Dreaming_Steelbloom.png/revision/latest",
+          note: "Dùng cho đội Bung Tỏa, lấy nhiều Tinh Thông." },
+      ],
+      mainStats: [
+        { slot: "Đồng hồ", stat: "% Tấn Công", note: "Hoặc Hiệu Quả Nạp. Đội Bung Tỏa dùng Tinh Thông." },
+        { slot: "Ly", stat: "Tăng ST Lôi", note: "Đội Bung Tỏa dùng Tinh Thông." },
+        { slot: "Nón", stat: "Tỷ lệ / ST Bạo Kích", note: "Đội Bung Tỏa dùng Tinh Thông." },
+      ],
+      weapons: [
+        { tier: "Trấn", name: "Đoạn Thảo Trường Đao",
+          icon: IMG + "2/21/Weapon_Engulfing_Lightning.png/revision/latest",
+          note: "Vũ khí riêng." },
+        { tier: "4★", name: "Lao Xiên Cá",
+          icon: IMG + "f/f5/Weapon_The_Catch.png/revision/latest",
+          note: "Vũ khí câu cá miễn phí, rất mạnh cho Q." },
+        { tier: "5★ thay thế", name: "Quyền Trượng Cát Đỏ",
+          icon: IMG + "4/44/Weapon_Staff_of_the_Scarlet_Sands.png/revision/latest",
+          note: "Hợp khi có Tinh Thông." },
+      ],
+    },
+
+    notes: [],
+  },
+
+  {
+    id: "arlecchino",
+    name: "Arlecchino",
+    title: "Quan Chấp Hành Fatui",
+    rarity: 5,
+    element: "pyro",
+    weapon: "polearm",
+    role: "Main DPS",
+    region: "Snezhnaya",
+    icon: IMG + "9/9a/Arlecchino_Icon.png/revision/latest",
+
+    summary:
+      "Chủ lực Hỏa đánh thường. E đánh dấu quái bằng Chỉ Lệnh Nợ Máu, trọng kích thu lại để nhận Khế Ước Sinh Mệnh, có đủ thì đòn đánh thành ST Hỏa. Không nhận hồi máu từ đồng đội.",
+
+    skills: [
+      {
+        key: "BA",
+        name: "Lời Mời Trảm Thủ",
+        icon: IMG + "f/fe/Polearm_Pyro.png/revision/latest",
+        desc: "Đánh thương tối đa 6 lần. Có Khế Ước Sinh Mệnh từ 30% HP trở lên thì đánh ra ST Hỏa.",
+      },
+      {
+        key: "E",
+        name: "Vạn Vật Hóa Tro",
+        icon: IMG + "0/01/Talent_All_Is_Ash.png/revision/latest",
+        desc: "Gây ST Hỏa và gắn Chỉ Lệnh Nợ Máu lên quái. Trọng Kích hoặc Q sẽ thu lại dấu.",
+      },
+      {
+        key: "Q",
+        name: "Ách Nguyệt Trỗi Dậy",
+        icon: IMG + "5/5c/Talent_Balemoon_Rising.png/revision/latest",
+        desc: "Gây ST Hỏa diện rộng, thu dấu, làm mới E và hồi máu cho bản thân.",
+      },
+    ],
+
+    build: {
+      stats: [
+        { label: "Bạo kích", target: "Ưu tiên cao nhất",
+          note: "Đứng trước Tấn Công." },
+        { label: "Tấn Công", target: "Càng cao càng tốt",
+          note: "Đừng xếp HP, sát thương tính theo Tấn Công." },
+        { label: "Tinh Thông Nguyên Tố", target: "Có thì tốt",
+          note: "Cho đội Tan Chảy hoặc Bốc Hơi." },
+      ],
+      artifacts: [
+        { set: "Mảnh Hài Hòa Bất Thường", pieces: 4,
+          icon: IMG + "f/ff/Item_Harmonious_Symphony_Prelude.png/revision/latest",
+          note: "2 món: +18% Tấn Công.\n4 món: Khế Ước Sinh Mệnh thay đổi thì tăng sát thương, cộng dồn 3 tầng." },
+        { set: "Lễ Bế Mạc Của Giác Đấu Sĩ", pieces: 4,
+          icon: IMG + "b/b1/Item_Gladiator%27s_Nostalgia.png/revision/latest",
+          note: "Lựa chọn thứ hai khi có sẵn dòng phụ tốt." },
+      ],
+      mainStats: [
+        { slot: "Đồng hồ", stat: "% Tấn Công", note: "Đội Tan Chảy có thể dùng Tinh Thông." },
+        { slot: "Ly", stat: "Tăng ST Hỏa" },
+        { slot: "Nón", stat: "Tỷ lệ / ST Bạo Kích" },
+      ],
+      weapons: [
+        { tier: "Trấn", name: "Hình Thái Xích Nguyệt",
+          icon: IMG + "8/82/Weapon_Crimson_Moon%27s_Semblance.png/revision/latest",
+          note: "Vũ khí riêng." },
+        { tier: "5★ thay thế", name: "Trượng Hộ Ma",
+          icon: IMG + "1/17/Weapon_Staff_of_Homa.png/revision/latest",
+          note: "Nhiều ST Bạo Kích." },
+        { tier: "4★", name: "Thương Quyết Chiến",
+          icon: IMG + "6/69/Weapon_Deathmatch.png/revision/latest",
+          note: "Tỷ Lệ Bạo Kích và Tấn Công." },
+        { tier: "4★", name: "Thương Bạch Anh",
+          icon: IMG + "1/1f/Weapon_White_Tassel.png/revision/latest",
+          note: "Vũ khí 3★ rất dễ kiếm, tăng Tấn Công Thường." },
+      ],
+    },
+
+    notes: [],
+  },
+
+  {
+    id: "hutao",
+    name: "Hu Tao",
+    title: "Đường chủ Vãng Sinh Đường",
+    rarity: 5,
+    element: "pyro",
+    weapon: "polearm",
+    role: "Main DPS",
+    region: "Liyue",
+    icon: IMG + "e/e9/Hu_Tao_Icon.png/revision/latest",
+
+    summary:
+      "Chủ lực Hỏa đánh trọng kích, sát thương theo HP. E đổi một phần máu lấy Tấn Công và chuyển đòn đánh thành Hỏa, máu dưới nửa thì mạnh hơn.",
+
+    skills: [
+      {
+        key: "BA",
+        name: "Thương Pháp Bí Truyền Vãng Sinh",
+        icon: IMG + "f/fe/Polearm_Pyro.png/revision/latest",
+        desc: "Đánh thương tối đa 6 lần. Trọng Kích lao tới.",
+      },
+      {
+        key: "E",
+        name: "Điệp Dẫn Lai Sinh",
+        icon: IMG + "c/ca/Thi%C3%AAn_Ph%C3%BA_%C4%90i%E1%BB%87p_D%E1%BA%ABn_Lai_Sinh.png/revision/latest",
+        desc: "Tiêu hao HP, tăng Tấn Công theo HP và chuyển đòn đánh thành ST Hỏa. Trọng Kích gắn Huyết Mai Hương.",
+      },
+      {
+        key: "Q",
+        name: "An Thần Bí Pháp",
+        icon: IMG + "b/ba/Thi%C3%AAn_Ph%C3%BA_An_Th%E1%BA%A7n_B%C3%AD_Ph%C3%A1p.png/revision/latest",
+        desc: "Gây ST Hỏa diện rộng và hồi HP. HP từ 50% trở xuống thì mạnh hơn.",
+      },
+    ],
+
+    build: {
+      stats: [
+        { label: "Tinh Thông Nguyên Tố", target: "100–300",
+          note: "Cần cho đội Bốc Hơi." },
+        { label: "Bạo kích", target: "Cân bằng",
+          note: "Giữ tỷ lệ khoảng 1:2." },
+        { label: "Giới hạn HP", target: "Càng cao càng tốt",
+          note: "E đổi HP thành Tấn Công." },
+      ],
+      artifacts: [
+        { set: "Diệm Liệt Ma Nữ Cháy Rực", pieces: 4,
+          icon: IMG + "0/0f/Item_Witch%27s_Flower_of_Blaze.png/revision/latest",
+          note: "2 món: +15% ST Hỏa.\n4 món: tăng sát thương Bốc Hơi, Tan Chảy." },
+        { set: "Dòng Hồi Ức Bất Tận", pieces: 4,
+          icon: IMG + "c/c2/Item_Entangling_Bloom.png/revision/latest",
+          note: "Mạnh hơn cho trọng kích nhưng mất năng lượng, khó bật Q." },
+      ],
+      mainStats: [
+        { slot: "Đồng hồ", stat: "Tinh Thông Nguyên Tố", note: "Hoặc % HP." },
+        { slot: "Ly", stat: "Tăng ST Hỏa" },
+        { slot: "Nón", stat: "Tỷ lệ / ST Bạo Kích" },
+      ],
+      weapons: [
+        { tier: "Trấn", name: "Trượng Hộ Ma",
+          icon: IMG + "1/17/Weapon_Staff_of_Homa.png/revision/latest",
+          note: "Vũ khí riêng." },
+        { tier: "4★", name: "Tai Ương Của Rồng",
+          icon: IMG + "2/24/Weapon_Dragon%27s_Bane.png/revision/latest",
+          note: "Tinh Thông, tăng sát thương lên quái dính Thủy hoặc Hỏa." },
+        { tier: "4★", name: "Thương Quyết Chiến",
+          icon: IMG + "6/69/Weapon_Deathmatch.png/revision/latest",
+          note: "Tỷ Lệ Bạo Kích." },
+      ],
+    },
+
+    notes: [],
+  },
+
+  {
+    id: "vodyanitsa",
+    name: "Vodyanitsa",
+    title: "Thủy yêu của Snezhnaya",
+    rarity: 5,
+    element: "hydro",
+    weapon: "catalyst",
+    role: "Support / Hồi máu",
+    region: "Snezhnaya",
+    icon: IMG + "9/97/Vodyanitsa_Icon.png/revision/latest",
+
+    summary:
+      "Hỗ trợ Thủy cho đội Thủy và Băng: giảm kháng Thủy, Băng, hồi máu và tăng khả năng kháng gián đoạn. Các buff tính theo HP.",
+
+    skills: [
+      {
+        key: "BA",
+        name: "Ngân Nga Sắc Nước",
+        icon: IMG + "7/77/Catalyst_Hydro.png/revision/latest",
+        desc: "Đánh tối đa 4 lần, gây ST Thủy.",
+      },
+      {
+        key: "E",
+        name: "Lời Hát Kể - Bình Minh Vang Vọng",
+        icon: IMG + "8/88/Talent_Rechitativ_Sonorous_Dawn.png/revision/latest",
+        desc: "Gây ST Thủy và gọi Tù Và Gọi Xuân đánh theo chu kỳ, trúng quái thì giảm kháng Thủy và Băng. Đồng thời tăng kháng gián đoạn cho người ra sân.",
+      },
+      {
+        key: "Q",
+        name: "Khúc Hát Kết - Cùng Người Chìm Đắm",
+        icon: IMG + "b/b4/Talent_Koda_Sink_With_Thee.png/revision/latest",
+        desc: "Gây ST Thủy diện rộng.",
+      },
+    ],
+
+    build: {
+      stats: [
+        { label: "Giới hạn HP", target: "Càng cao càng tốt",
+          note: "Buff của Vodyanitsa tính theo HP." },
+        { label: "Hiệu quả nạp", target: "~100–220%",
+          note: "Chỉ cần khi đội muốn bật Q mỗi vòng. Cầm Mẫu Kim Phách thì cần ít hơn." },
+      ],
+      artifacts: [
+        { set: "Thiên Nham Vững Chắc", pieces: 4,
+          icon: IMG + "5/51/Item_Flower_of_Accolades.png/revision/latest",
+          note: "2 món: +20% HP.\n4 món: E trúng quái thì cả đội +20% Tấn Công." },
+        { set: "Bức Tranh Dũng Sĩ Thành Tro Tàn", pieces: 4,
+          icon: IMG + "9/91/Item_Beast_Tamer%27s_Talisman.png/revision/latest",
+          note: "Dùng khi đã có người khác mang Thiên Nham Vững Chắc." },
+      ],
+      mainStats: [
+        { slot: "Đồng hồ", stat: "% HP" },
+        { slot: "Ly", stat: "% HP" },
+        { slot: "Nón", stat: "% HP" },
+      ],
+      weapons: [
+        { tier: "Trấn", name: "Thánh Ca Vòng Xoáy",
+          icon: IMG + "1/1d/Weapon_Hymn_of_the_Maelstrom.png/revision/latest",
+          note: "Vũ khí riêng, tăng HP và Tấn Công cho người đứng sân." },
+        { tier: "4★", name: "Câu Chuyện Diệt Rồng",
+          icon: IMG + "1/19/Weapon_Thrilling_Tales_of_Dragon_Slayers.png/revision/latest",
+          note: "Vũ khí 3★, rất hợp đội có chủ lực dùng Tấn Công." },
+        { tier: "4★", name: "Mẫu Kim Phách",
+          icon: IMG + "2/2a/Weapon_Prototype_Amber.png/revision/latest",
+          note: "Có HP, hồi năng lượng và hồi máu cả đội." },
+      ],
+    },
+
+    notes: [],
+  },
+
+  {
+    id: "columbina",
+    name: "Columbina",
+    title: "Nguyệt Thần",
+    rarity: 5,
+    element: "hydro",
+    weapon: "catalyst",
+    role: "Sub-DPS / Buff",
+    region: "Nod-Krai",
+    icon: IMG + "3/35/Columbina_Icon.png/revision/latest",
+
+    summary:
+      "Gắn Thủy từ ngoài sân và buff cho các đội phản ứng Nguyệt. E tạo vòng sóng đi theo người đứng sân, Q mở Vùng Ánh Trăng.",
+
+    skills: [
+      {
+        key: "BA",
+        name: "Sương Trăng Đổ Xuống",
+        icon: IMG + "7/77/Catalyst_Hydro.png/revision/latest",
+        desc: "Đánh tối đa 3 lần. Đội có Sương Xanh thì trọng kích đổi thành đòn Nguyệt-Sum Suê.",
+      },
+      {
+        key: "E",
+        name: "Thủy Triều Vĩnh Cửu",
+        icon: IMG + "1/14/Talent_Eternal_Tides.png/revision/latest",
+        desc: "Gây ST Thủy và gọi Gợn Sóng Hấp Dẫn đi theo, liên tục đánh quái xung quanh.",
+      },
+      {
+        key: "Q",
+        name: "Nỗi Nhớ Quê Nhà",
+        icon: IMG + "4/41/Talent_Moonlit_Melancholy.png/revision/latest",
+        desc: "Tạo Vùng Ánh Trăng, đứng trong đó cả đội được tăng sát thương phản ứng Nguyệt.",
+      },
+    ],
+
+    build: {
+      stats: [
+        { label: "Giới hạn HP", target: "Càng cao càng tốt",
+          note: "Sát thương và nội tại tính theo HP." },
+        { label: "Hiệu quả nạp", target: "~115–200%",
+          note: "Đội có Raiden hay Neuvillette thì cần ít. Một mình là Thủy cần rất nhiều." },
+        { label: "Bạo kích", target: "Cân bằng",
+          note: "Ưu tiên sau Hiệu quả nạp." },
+      ],
+      artifacts: [
+        { set: "Khúc Ca Trăng Lụa", pieces: 4,
+          icon: IMG + "7/71/Item_Crystal_Tear_of_the_Wanderer.png/revision/latest",
+          note: "Bộ hỗ trợ, tăng Tinh Thông cho đội khi có nhân vật Nod-Krai." },
+        { set: "Khúc Ca Của Trăng Và Sao Mai", pieces: 4,
+          icon: IMG + "e/ee/Item_Moonlit_Offering%27s_Opulent_Dream.png/revision/latest",
+          note: "Dùng khi người khác đã mang bộ trên, tăng mạnh sát thương phản ứng Nguyệt của Columbina." },
+      ],
+      mainStats: [
+        { slot: "Đồng hồ", stat: "% HP", note: "Đổi sang Hiệu Quả Nạp nếu thiếu năng lượng." },
+        { slot: "Ly", stat: "% HP" },
+        { slot: "Nón", stat: "Tỷ lệ / ST Bạo Kích", note: "Hoặc % HP." },
+      ],
+      weapons: [
+        { tier: "Trấn", name: "Dạ Khúc Hạ Màn",
+          icon: IMG + "2/24/Weapon_Nocturne%27s_Curtain_Call.png/revision/latest",
+          note: "Vũ khí riêng." },
+        { tier: "4★", name: "Ngọc Bích Hiến Tế",
+          icon: IMG + "8/86/Weapon_Sacrificial_Jade.png/revision/latest",
+          note: "Vũ khí Sổ Hành Trình." },
+        { tier: "4★", name: "Mẫu Kim Phách",
+          icon: IMG + "2/2a/Weapon_Prototype_Amber.png/revision/latest",
+          note: "Hồi năng lượng và hồi máu." },
+        { tier: "4★", name: "Tây Phong Mật Điển",
+          icon: IMG + "3/36/Weapon_Favonius_Codex.png/revision/latest",
+          note: "Lo năng lượng cho cả đội." },
+      ],
+    },
+
+    notes: [],
+  },
+
   // ---- Nhân vật phụ: điền thêm build / rotation sau ----
+  { id: "ineffa", name: "Ineffa", rarity: 5, element: "electro", weapon: "polearm", role: "Sub-DPS / Khiên", region: "Nod-Krai",
+    icon: IMG + "0/0b/Ineffa_Icon.png/revision/latest",
+    build: { stats: [ { label: "Tấn Công", target: "Càng cao càng tốt", note: "Sát thương và khiên của Ineffa tính theo Tấn Công." } ] } },
+  { id: "flins", name: "Flins", rarity: 5, element: "electro", weapon: "polearm", role: "Main DPS", region: "Nod-Krai",
+    icon: IMG + "a/af/Flins_Icon.png/revision/latest",
+    build: { stats: [ { label: "Bạo kích", target: "Cân bằng", note: "Flins đánh chính trong đội phản ứng Nguyệt." } ] } },
+  { id: "yelan", name: "Yelan", rarity: 5, element: "hydro", weapon: "bow", role: "Sub-DPS", region: "Liyue",
+    icon: IMG + "d/d3/Yelan_Icon.png/revision/latest",
+    build: { stats: [ { label: "Giới hạn HP", target: "Càng cao càng tốt", note: "Sát thương của Yelan tính theo HP." } ] } },
+  { id: "xingqiu", name: "Xingqiu", rarity: 4, element: "hydro", weapon: "sword", role: "Sub-DPS", region: "Liyue",
+    icon: IMG + "d/d4/Xingqiu_Icon.png/revision/latest",
+    build: { stats: [ { label: "Hiệu quả nạp", target: "~180%+", note: "Q là phần quan trọng nhất nên cần đủ để bật mỗi vòng." } ] } },
   { id: "traveler-cryo", name: "Nhà Lữ Hành (Băng)", rarity: 5, element: "cryo", weapon: "sword", role: "Sub-DPS", region: "Snezhnaya",
     icon: IMG + "5/59/Traveler_Icon.png/revision/latest",
     build: { stats: [
       { label: "Tấn Công", target: "2.000+",
         note: "Đạt 2.000 thì buff cho đội tối đa: sát thương gốc Tinh-Siêu Dẫn và Tinh-Khuếch Tán +7%." },
     ] } },
-  { id: "xilonen", name: "Xilonen", rarity: 5, element: "geo",  weapon: "sword",    role: "Support", region: "Natlan",
-    icon: IMG + "a/ab/Xilonen_Icon.png/revision/latest",
-    build: { stats: [
-      { label: "Phòng Ngự", target: "Càng cao càng tốt",
-        note: "Sát thương và lượng hồi máu của Xilonen đều tính theo Phòng Ngự. Riêng phần giảm kháng của quái thì mạnh lên theo cấp E." },
-    ] } },
   { id: "bennett", name: "Bennett", rarity: 4, element: "pyro", weapon: "sword",    role: "Support", region: "Mondstadt",
     icon: IMG + "7/79/Bennett_Icon.png/revision/latest",
     build: { stats: [
       { label: "Tấn Công cơ bản", target: "Càng cao càng tốt",
         note: "Buff Tấn Công của Q chỉ tính theo Tấn Công của bản thân Bennett cộng với vũ khí, nên hãy chọn vũ khí có Tấn Công cơ bản cao. Tấn Công từ thánh di vật không làm buff mạnh hơn. Lượng hồi máu thì tính theo Giới hạn HP." },
-    ] } },
-  { id: "citlali", name: "Citlali", rarity: 5, element: "cryo", weapon: "catalyst", role: "Support", region: "Natlan",
-    icon: IMG + "d/dd/Citlali_Icon.png/revision/latest",
-    build: { stats: [
-      { label: "Tinh Thông Nguyên Tố", target: "Càng cao càng tốt",
-        note: "Độ dày khiên và sát thương cộng thêm của Citlali đều tính theo Tinh Thông." },
     ] } },
 ];
 
@@ -1018,6 +1893,107 @@ const TEAMS = [
       { char: "mizuki", actions: ["Q", "E"],
         why: "Bật Q để hút quái lại và gọi Mini Baku, rồi bấm E vào Mộng Trôi. Lúc này Mizuki liên tục khuếch tán ấn Băng từ Odette và Nhà Lữ Hành thành Tinh-Khuếch Tán, mỗi lần khuếch tán còn kéo dài Mộng Trôi thêm 2.5s. Trong trạng thái này, cả đội được tăng ST Tinh-Khuếch Tán theo Tinh Thông của Mizuki.",
         warn: "Trong Mộng Trôi, Mizuki không đánh thường hay trọng kích được, chỉ cần điều khiển hướng trôi cho trúng quái." },
+    ],
+  },
+
+  {
+    name: "Đội Thủy · Neuvillette",
+    members: ["neuvillette", "furina", "kazuha", "zhongli"],
+    rotation: [
+      { char: "neuvillette", actions: ["E"],
+        why: "Mở đầu bằng E để tạo sẵn Nguồn Nước Trong." },
+      { char: "furina", actions: ["E", "BA"],
+        why: "Gọi Thành Viên Salon đánh từ ngoài sân." },
+      { char: "kazuha", actions: ["E", "BA", "Q"],
+        why: "Bay lên bằng E, đánh khi đang rơi rồi bật Q. Khuếch Tán Thủy làm quái giảm kháng Thủy.",
+        warn: "Nhớ để quái dính Thủy trước khi Kazuha đáp xuống." },
+      { char: "zhongli", actions: ["E giữ"],
+        why: "Giữ E để có khiên, vì đội không có ai hồi máu cả đội." },
+      { char: "furina", actions: ["Q"],
+        why: "Mở sân khấu để nạp Điểm Náo Nhiệt trong lúc Neuvillette đánh." },
+      { char: "neuvillette", actions: ["CA giữ", "E", "CA giữ", "Q"],
+        why: "Phun tia, bấm E, phun tia tiếp rồi bật Q để có thêm Nguồn Nước Trong." },
+      { char: "kazuha", actions: ["E", "BA"],
+        why: "Vào lại một nhịp để giữ hiệu ứng giảm kháng." },
+      { char: "neuvillette", actions: ["CA giữ x2"],
+        why: "Hút Nguồn Nước Trong và phun thêm hai lượt." },
+    ],
+  },
+
+  {
+    name: "Bung Tỏa · Raiden Shogun",
+    members: ["raiden", "nahida", "xingqiu", "yelan"],
+    rotation: [
+      { char: "nahida", actions: ["E", "Q"],
+        why: "Gắn Hạt Giống Skandha rồi mở lĩnh vực." },
+      { char: "xingqiu", actions: ["Q", "BA"],
+        why: "Mưa Kiếm cấp Thủy liên tục, Thủy gặp Thảo tạo Hạt Nhân Thảo." },
+      { char: "raiden", actions: ["E", "BA"],
+        why: "Con Mắt Lôi Phạt đánh Lôi từ ngoài sân, làm Hạt Nhân Thảo Bung Tỏa. Raiden không cần làm gì thêm trong vòng này." },
+      { char: "yelan", actions: ["E", "BA", "Q"],
+        why: "Thêm một nguồn Thủy từ ngoài sân." },
+      { char: "nahida", actions: ["BA x3", "E", "BA x3", "Lướt", "BA x3"],
+        why: "Đứng sân đánh để gắn Thảo liên tục." },
+      { char: "xingqiu", actions: ["BA", "E", "BA x2"],
+        why: "Vào dùng E để giữ lượng Thủy." },
+      { char: "nahida", actions: ["BA", "E", "BA x3", "Lướt", "BA x3"],
+        why: "Ra lại đánh tiếp." },
+      { char: "yelan", actions: ["E", "BA"],
+        why: "Dùng E lần nữa khi đã hồi." },
+      { char: "nahida", actions: ["BA x3", "Lướt", "BA x3"],
+        why: "Đánh nốt cho tới khi Q của Xingqiu và Yelan hồi." },
+    ],
+  },
+
+  {
+    name: "Tan Chảy · Arlecchino",
+    members: ["arlecchino", "citlali", "xilonen", "bennett"],
+    rotation: [
+      { char: "arlecchino", actions: ["E"],
+        why: "Gắn Chỉ Lệnh Nợ Máu trước, để dấu kịp chuyển thành bản mạnh trong lúc đồng đội buff." },
+      { char: "bennett", actions: ["E", "Q"],
+        why: "Buff Tấn Công. Arlecchino không được hồi máu từ vòng này, chỉ lấy buff." },
+      { char: "xilonen", actions: ["E", "BA x2"],
+        why: "Giảm kháng Hỏa và Băng của quái." },
+      { char: "citlali", actions: ["E", "Q", "BA"],
+        why: "Tạo khiên, gọi Itzpapa gắn Băng từ ngoài sân." },
+      { char: "arlecchino", actions: ["CA", "BA x5", "Lướt", "BA x5", "Lướt", "BA x5"],
+        why: "Trọng kích thu dấu để nhận Khế Ước Sinh Mệnh, rồi đánh thường ST Hỏa và Tan Chảy trên Băng của Citlali. Lướt để hủy động tác sau mỗi chuỗi." },
+    ],
+  },
+
+  {
+    name: "Bốc Hơi · Hu Tao",
+    members: ["hutao", "xingqiu", "yelan", "zhongli"],
+    rotation: [
+      { char: "xingqiu", actions: ["E", "Q"],
+        why: "Dùng E trước rồi bật Q, Mưa Kiếm cấp Thủy cho cả lượt của Hu Tao." },
+      { char: "zhongli", actions: ["E giữ"],
+        why: "Khiên giữ Hu Tao sống khi máu thấp, đồng thời giảm kháng Hỏa và Thủy." },
+      { char: "yelan", actions: ["Q", "E"],
+        why: "Thêm Thủy và tăng dần sát thương cho người đứng sân." },
+      { char: "hutao", actions: ["E", "BA", "CA", "Nhảy", "BA", "CA", "Nhảy"],
+        why: "Bật E rồi lặp đánh thường, trọng kích, nhảy để hủy động tác cho tới khi hết Bỉ Ngạn Điệp Vũ. Q để dành khi cần hồi máu hoặc khi đã đủ năng lượng." },
+      { char: "yelan", actions: ["E"],
+        why: "E của Yelan lúc này đã hồi, dùng thêm một lần để lấy năng lượng." },
+    ],
+  },
+
+  {
+    name: "Đội Nguyệt · Columbina, Flins",
+    members: ["flins", "columbina", "ineffa", "sucrose"],
+    note: "Q của Ineffa và Columbina nếu chưa hồi mỗi vòng thì bật xen kẽ. Vòng đầu chỉ dùng Q của Columbina.",
+    rotation: [
+      { char: "ineffa", actions: ["E", "Q"],
+        why: "Tạo khiên và đặt nguồn Lôi từ ngoài sân." },
+      { char: "columbina", actions: ["E", "Q"],
+        why: "Gọi vòng sóng đi theo người đứng sân và mở Vùng Ánh Trăng." },
+      { char: "sucrose", actions: ["Q", "BA"],
+        why: "Gom quái và chia Tinh Thông. Chưa có Q thì dùng E." },
+      { char: "flins", actions: ["E", "BA x2", "E", "Q", "BA x4", "Lướt", "BA x3", "E", "Q", "BA x4", "Lướt", "BA x2", "E", "Q"],
+        why: "Bật E rồi đánh thường, mỗi khi E hồi thì bấm E và tung Q bản đặc biệt." },
+      { char: "sucrose", actions: ["BA", "E"],
+        why: "Vào nối nhịp trước khi bắt đầu vòng mới." },
     ],
   },
 ];
